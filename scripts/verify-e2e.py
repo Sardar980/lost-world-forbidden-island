@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""
+Live Headless Chromium WebGL E2E Test & Gameplay Screenshot Verification
+for LOST WORLD: THE FORBIDDEN ISLAND
+"""
+import os
+import json
+import time
+import threading
+import functools
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIST = os.path.join(ROOT, "dist")
+SHOTS = os.path.join(ROOT, "docs", "screenshots")
+os.makedirs(SHOTS, exist_ok=True)
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+
+def start_server(directory):
+    handler = functools.partial(QuietHandler, directory=directory)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    port = server.server_address[1]
+    t = threading.Thread(target=server.serve_forever, daemon=True)
+    t.start()
+    return server, port
+
+
+import base64
+
+def snap(page, filename, selector="#game-canvas"):
+    b64 = page.evaluate("""(sel) => {
+        const g = window.__LOST_WORLD__;
+        if (g) {
+            g['isRunning'] = false;
+            g.renderer.render(g.scene, g.camera);
+        }
+        const c = document.querySelector(sel);
+        if (!c) return null;
+        return c.toDataURL('image/png').split(',')[1];
+    }""", selector)
+    if b64:
+        with open(os.path.join(SHOTS, filename), "wb") as f:
+            f.write(base64.b64decode(b64))
+        print(f"[E2E] Captured live WebGL frame: docs/screenshots/{filename}")
+
+
+def main():
+    server, port = start_server(DIST)
+    url = f"http://127.0.0.1:{port}/"
+    report = {"tests": {}, "consoleErrors": [], "pageErrors": [], "stats": {}}
+
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(
+                headless=True,
+                args=[
+                    "--use-gl=angle",
+                    "--use-angle=swiftshader",
+                    "--enable-webgl",
+                    "--ignore-gpu-blocklist",
+                    "--no-sandbox",
+                ],
+            )
+            page = browser.new_page(viewport={"width": 1280, "height": 720})
+            page.on("console", lambda msg: report["consoleErrors"].append(msg.text) if msg.type == "error" else None)
+            page.on("pageerror", lambda err: report["pageErrors"].append(str(err)))
+
+            print(f"[E2E] Loading production build at {url}")
+            page.goto(url, wait_until="domcontentloaded", timeout=60000)
+
+            page.wait_for_function(
+                "() => window.__LOST_WORLD__ && document.querySelector('#lw-loading')?.classList.contains('hidden')",
+                timeout=90000,
+            )
+
+            # Use medium graphics preset for smooth software SwiftShader rendering during headless CI
+            page.evaluate("""() => {
+                const g = window.__LOST_WORLD__;
+                g.settings.graphics.preset = 'medium';
+                g.settings.graphics.shadowMapSize = 512;
+                g.settings.graphics.renderScale = 1.0;
+                g.applySettings(g.settings);
+            }""")
+            time.sleep(0.8)
+
+            summary = page.evaluate("""() => {
+                const g = window.__LOST_WORLD__;
+                return {
+                    assets: g.assets.getLoadedSummary(),
+                    chunks: g.terrain.getActiveChunkCount(),
+                    wildlifeTotal: g.wildlife.agents.length,
+                    wildlifeSpeciesCount: Object.keys(g.wildlife.getSpeciesCensus()).length,
+                    colliders: g.worldProps.colliders.length,
+                    boats: g.worldProps.boats.length,
+                    ladders: g.worldProps.ladders.length,
+                    ziplines: g.worldProps.ziplines.length,
+                    missions: g.missions.missions.length
+                };
+            }""")
+            report["stats"] = summary
+            report["tests"]["asset_loading"] = "PASS" if summary["assets"]["models"] >= 20 and summary["assets"]["textureSets"] >= 8 else "FAIL"
+            report["tests"]["wildlife_ecosystem_spawn"] = "PASS" if summary["wildlifeSpeciesCount"] == 19 and summary["wildlifeTotal"] >= 50 else "FAIL"
+            print("[E2E] Engine summary:", json.dumps(summary))
+
+            # Skip intro to Main Menu & capture screenshot
+            if page.is_visible("#lw-intro"):
+                page.evaluate("() => document.querySelector('#btn-skip-intro')?.click()")
+                time.sleep(0.5)
+            page.wait_for_selector("#lw-main-menu:not(.hidden)", timeout=20000)
+            snap(page, "main-menu.png")
+            report["tests"]["main_menu_render"] = "PASS" if page.is_visible("#lw-main-menu") else "FAIL"
+
+            # Start New Expedition
+            page.evaluate("() => document.querySelector('#mm-new')?.click()")
+            time.sleep(0.8)
+            snap(page, "coastal-beach.png")
+
+            # Test Character Movement + Sprint + Collision + Stamina
+            move_res = page.evaluate("""() => {
+                const g = window.__LOST_WORLD__;
+                const x0 = g.player.position.x, z0 = g.player.position.z;
+                for (let i = 0; i < 40; i++) {
+                    g.player.update(0.033, { moveX: 0, moveY: 1, sprint: true, crouch: false, jump: false }, g.camCtrl.yaw, g.worldProps.colliders);
+                }
+                const dist = Math.hypot(g.player.position.x - x0, g.player.position.z - z0);
+                g.terrain.update(g.player.position.x, g.player.position.z);
+                return { dist, stamina: g.survival.stats.stamina, action: g.player.actionState, chunks: g.terrain.getActiveChunkCount() };
+            }""")
+            print("[E2E] Movement result:", move_res)
+            report["tests"]["character_movement"] = "PASS" if move_res["dist"] > 5.0 and move_res["stamina"] < 99 else "FAIL"
+            report["tests"]["terrain_chunk_streaming"] = "PASS" if move_res["chunks"] > 0 else "FAIL"
+
+            # Test Camera Controls & Collision
+            cam_res = page.evaluate("""() => {
+                const g = window.__LOST_WORLD__;
+                const y0 = g.camCtrl.yaw;
+                g.camCtrl.applyLookDelta(140, -20, false);
+                g.camCtrl.update(0.033, g.player.position, false, false, false);
+                const groundAtCam = g.field.getHeight(g.camera.position.x, g.camera.position.z);
+                return { deltaYaw: Math.abs(g.camCtrl.yaw - y0), aboveGround: g.camera.position.y >= groundAtCam };
+            }""")
+            report["tests"]["camera_controls"] = "PASS" if cam_res["deltaYaw"] > 0.05 and cam_res["aboveGround"] else "FAIL"
+
+            # Test Wildlife AI Simulation Step
+            wild_res = page.evaluate("""() => {
+                const g = window.__LOST_WORLD__;
+                const a0 = g.wildlife.agents[0];
+                const px = a0.position.x, pz = a0.position.z;
+                for (let i = 0; i < 30; i++) {
+                    g.wildlife.update(0.05, a0.position.clone().add({x:5,y:0,z:5}), 6, false, false);
+                }
+                return { moved: Math.hypot(a0.position.x - px, a0.position.z - pz), state: a0.state };
+            }""")
+            report["tests"]["wildlife_ai_simulation"] = "PASS" if wild_res["moved"] > 0.1 else "FAIL"
+
+            # Test Mission 1 Completion + Inventory Crafting (Mission 2)
+            m1_done = page.evaluate("""() => {
+                const g = window.__LOST_WORLD__;
+                g.player.teleport(16, 332, 0);
+                g.interactions.update(0.016, g.player.position);
+                g.ui['bridge'].triggerInteract();
+                g.player.teleport(8, 348, 0);
+                g.interactions.update(0.016, g.player.position);
+                g.ui['bridge'].triggerInteract();
+                const crafted = g.survival.craft('craft_bandage');
+                if (crafted.ok) g.missions.onCrafted();
+                return { completed1: g.missions.completedMissionIds.has(1), nextId: g.missions.currentMissionId, xp: g.survival.stats.xp, craftedOk: crafted.ok };
+            }""")
+            print("[E2E] Mission & crafting result:", m1_done)
+            report["tests"]["mission_progression"] = "PASS" if m1_done["completed1"] and m1_done["nextId"] == 2 else "FAIL"
+            report["tests"]["inventory_crafting"] = "PASS" if m1_done["craftedOk"] else "FAIL"
+
+            # Close mission complete modal if visible
+            page.evaluate("() => window.__LOST_WORLD__.ui.closeModal()")
+
+            # Open Interactive World Map & Capture Screenshot
+            page.evaluate("() => window.__LOST_WORLD__.ui.openModal('map')")
+            time.sleep(0.6)
+            report["tests"]["world_map_ui"] = "PASS" if page.is_visible("#world-map-canvas") else "FAIL"
+            snap(page, "world-map.png", "#world-map-canvas")
+            page.evaluate("() => window.__LOST_WORLD__.ui.closeModal()")
+
+            # Fast Travel to Ancient Temple Ruins & Capture Screenshot
+            page.evaluate("""() => {
+                const g = window.__LOST_WORLD__;
+                g.fastTravel('ancient_temple_ruins');
+                g.player.teleport(185, -75, Math.PI);
+                g.camCtrl.yaw = 0;
+                g.camCtrl.pitch = 0.22;
+                g.camCtrl.snapToTarget(g.player.position);
+                g.terrain.update(185, -75);
+                g.worldProps.update(0.016, 1.0, 0.3, g.player.position);
+            }""")
+            time.sleep(0.5)
+            snap(page, "temple-ruins.png")
+
+            # Fast Travel to Waterfall Territory & Capture Screenshot
+            page.evaluate("""() => {
+                const g = window.__LOST_WORLD__;
+                g.fastTravel('waterfall_territory');
+                g.player.teleport(-30, -112, Math.PI);
+                g.camCtrl.yaw = 0;
+                g.camCtrl.pitch = 0.16;
+                g.camCtrl.snapToTarget(g.player.position);
+                g.terrain.update(-30, -112);
+                g.worldProps.update(0.016, 1.0, 0.3, g.player.position);
+            }""")
+            time.sleep(0.5)
+            snap(page, "waterfall-territory.png")
+
+            # Test Save & Load Persistence
+            save_ok = page.evaluate("""() => {
+                const g = window.__LOST_WORLD__;
+                g.saveGame('slot_1', false);
+                const loaded = g.saves.loadSlot('slot_1');
+                return !!(loaded && loaded.currentMissionId === 2 && loaded.discoveredBiomes.length >= 2);
+            }""")
+            report["tests"]["save_load_persistence"] = "PASS" if save_ok else "FAIL"
+
+            # Test Mobile Landscape Viewport & Touch Controls
+            page.set_viewport_size({"width": 844, "height": 390})
+            page.evaluate("""() => {
+                const g = window.__LOST_WORLD__;
+                g.settings.controls.showTouchControls = 'always';
+                g.applySettings(g.settings);
+            }""")
+            time.sleep(0.4)
+            touch_ok = page.is_visible("#touch-joy") and page.is_visible("#tbtn-jump")
+            report["tests"]["mobile_touch_controls"] = "PASS" if touch_ok else "FAIL"
+            snap(page, "mobile-landscape.png")
+
+            report["tests"]["zero_page_errors"] = "PASS" if len(report["pageErrors"]) == 0 else "FAIL"
+            browser.close()
+    finally:
+        server.shutdown()
+
+    with open(os.path.join(ROOT, "docs", "e2e-report.json"), "w") as f:
+        json.dump(report, f, indent=2)
+
+    print("\n=== LIVE E2E VERIFICATION RESULTS ===")
+    for k, v in report["tests"].items():
+        print(f"  {k}: {v}")
+    print(f"  Console errors: {len(report['consoleErrors'])}, Page errors: {len(report['pageErrors'])}")
+    if report["pageErrors"]:
+        print("  Page errors:", report["pageErrors"])
+
+
+if __name__ == "__main__":
+    main()

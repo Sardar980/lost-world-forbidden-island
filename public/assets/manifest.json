@@ -1,0 +1,1063 @@
+{
+  "totalFiles": 132,
+  "totalBytes": 87635973,
+  "totalMB": 83.58,
+  "assets": [
+    {
+      "category": "3D Animated Character (GLB)",
+      "name": "Soldier.glb",
+      "path": "public/assets/models/characters/Soldier.glb",
+      "bytes": 2160468,
+      "source": "Three.js Official Examples (Mixamo Soldier)",
+      "license": "MIT / Mixamo"
+    },
+    {
+      "category": "3D Animated Wildlife (GLB)",
+      "name": "Flamingo.glb",
+      "path": "public/assets/models/wildlife/Flamingo.glb",
+      "bytes": 77428,
+      "source": "Three.js Official Examples (Flamingo.glb)",
+      "license": "MIT / Mirada"
+    },
+    {
+      "category": "3D Animated Wildlife (GLB)",
+      "name": "Fox.glb",
+      "path": "public/assets/models/wildlife/Fox.glb",
+      "bytes": 162852,
+      "source": "Khronos glTF-Sample-Assets (Fox)",
+      "license": "CC-BY 4.0 (PixelMannen / Tom Mignone)"
+    },
+    {
+      "category": "3D Animated Wildlife (GLB)",
+      "name": "Horse.glb",
+      "path": "public/assets/models/wildlife/Horse.glb",
+      "bytes": 181808,
+      "source": "Three.js Official Examples (Horse.glb)",
+      "license": "MIT / Mirada"
+    },
+    {
+      "category": "3D Animated Wildlife (GLB)",
+      "name": "Parrot.glb",
+      "path": "public/assets/models/wildlife/Parrot.glb",
+      "bytes": 97024,
+      "source": "Three.js Official Examples (Parrot.glb)",
+      "license": "MIT / Mirada"
+    },
+    {
+      "category": "3D Animated Wildlife (GLB)",
+      "name": "Stork.glb",
+      "path": "public/assets/models/wildlife/Stork.glb",
+      "bytes": 76852,
+      "source": "Three.js Official Examples (Stork.glb)",
+      "license": "MIT / Mirada"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "backpack.glb",
+      "path": "public/assets/models/props/backpack.glb",
+      "bytes": 99348,
+      "source": "mintdotgg/free-low-poly-models (backpack.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "bent_palm_tree.glb",
+      "path": "public/assets/models/props/bent_palm_tree.glb",
+      "bytes": 46268,
+      "source": "mintdotgg/free-low-poly-models (bent_palm_tree.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "birch_tree.glb",
+      "path": "public/assets/models/props/birch_tree.glb",
+      "bytes": 94040,
+      "source": "mintdotgg/free-low-poly-models (birch_tree.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "campfire.glb",
+      "path": "public/assets/models/props/campfire.glb",
+      "bytes": 17164,
+      "source": "mintdotgg/free-low-poly-models (campfire.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "canoe.glb",
+      "path": "public/assets/models/props/canoe.glb",
+      "bytes": 15404,
+      "source": "mintdotgg/free-low-poly-models (canoe.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "dead_tree.glb",
+      "path": "public/assets/models/props/dead_tree.glb",
+      "bytes": 14280,
+      "source": "mintdotgg/free-low-poly-models (dead_tree.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "lantern.glb",
+      "path": "public/assets/models/props/lantern.glb",
+      "bytes": 29336,
+      "source": "mintdotgg/free-low-poly-models (lantern.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "oak_tree.glb",
+      "path": "public/assets/models/props/oak_tree.glb",
+      "bytes": 14244,
+      "source": "mintdotgg/free-low-poly-models (oak_tree.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "palm_tree.glb",
+      "path": "public/assets/models/props/palm_tree.glb",
+      "bytes": 87036,
+      "source": "mintdotgg/free-low-poly-models (palm_tree.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "pine_tree.glb",
+      "path": "public/assets/models/props/pine_tree.glb",
+      "bytes": 16836,
+      "source": "mintdotgg/free-low-poly-models (pine_tree.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "rowboat.glb",
+      "path": "public/assets/models/props/rowboat.glb",
+      "bytes": 49888,
+      "source": "mintdotgg/free-low-poly-models (rowboat.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "stone_statue.glb",
+      "path": "public/assets/models/props/stone_statue.glb",
+      "bytes": 14204,
+      "source": "mintdotgg/free-low-poly-models (stone_statue.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "tent.glb",
+      "path": "public/assets/models/props/tent.glb",
+      "bytes": 24120,
+      "source": "mintdotgg/free-low-poly-models (tent.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "torch.glb",
+      "path": "public/assets/models/props/torch.glb",
+      "bytes": 26908,
+      "source": "mintdotgg/free-low-poly-models (torch.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "treasure_chest.glb",
+      "path": "public/assets/models/props/treasure_chest.glb",
+      "bytes": 81932,
+      "source": "mintdotgg/free-low-poly-models (treasure_chest.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "willow_tree.glb",
+      "path": "public/assets/models/props/willow_tree.glb",
+      "bytes": 103956,
+      "source": "mintdotgg/free-low-poly-models (willow_tree.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "wooden_bridge.glb",
+      "path": "public/assets/models/props/wooden_bridge.glb",
+      "bytes": 42892,
+      "source": "mintdotgg/free-low-poly-models (wooden_bridge.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "deer.glb",
+      "path": "public/assets/models/wildlife/deer.glb",
+      "bytes": 96104,
+      "source": "mintdotgg/free-low-poly-models (deer.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "eagle.glb",
+      "path": "public/assets/models/wildlife/eagle.glb",
+      "bytes": 92416,
+      "source": "mintdotgg/free-low-poly-models (eagle.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (GLB)",
+      "name": "wolf.glb",
+      "path": "public/assets/models/wildlife/wolf.glb",
+      "bytes": 40956,
+      "source": "mintdotgg/free-low-poly-models (wolf.glb)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "antique_ceramic_vase_01.bin",
+      "path": "public/assets/models/polyhaven/antique_ceramic_vase_01/antique_ceramic_vase_01.bin",
+      "bytes": 217216,
+      "source": "Poly Haven (https://polyhaven.com/a/antique_ceramic_vase_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "antique_ceramic_vase_01_1k.gltf",
+      "path": "public/assets/models/polyhaven/antique_ceramic_vase_01/antique_ceramic_vase_01_1k.gltf",
+      "bytes": 2789,
+      "source": "Poly Haven (https://polyhaven.com/a/antique_ceramic_vase_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "antique_ceramic_vase_01_arm_1k.jpg",
+      "path": "public/assets/models/polyhaven/antique_ceramic_vase_01/textures/antique_ceramic_vase_01_arm_1k.jpg",
+      "bytes": 80537,
+      "source": "Poly Haven (https://polyhaven.com/a/antique_ceramic_vase_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "antique_ceramic_vase_01_diff_1k.jpg",
+      "path": "public/assets/models/polyhaven/antique_ceramic_vase_01/textures/antique_ceramic_vase_01_diff_1k.jpg",
+      "bytes": 192337,
+      "source": "Poly Haven (https://polyhaven.com/a/antique_ceramic_vase_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "antique_ceramic_vase_01_nor_gl_1k.jpg",
+      "path": "public/assets/models/polyhaven/antique_ceramic_vase_01/textures/antique_ceramic_vase_01_nor_gl_1k.jpg",
+      "bytes": 33062,
+      "source": "Poly Haven (https://polyhaven.com/a/antique_ceramic_vase_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "boulder_01.bin",
+      "path": "public/assets/models/polyhaven/boulder_01/boulder_01.bin",
+      "bytes": 2938808,
+      "source": "Poly Haven (https://polyhaven.com/a/boulder_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "boulder_01_1k.gltf",
+      "path": "public/assets/models/polyhaven/boulder_01/boulder_01_1k.gltf",
+      "bytes": 2773,
+      "source": "Poly Haven (https://polyhaven.com/a/boulder_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "boulder_01_arm_1k.jpg",
+      "path": "public/assets/models/polyhaven/boulder_01/textures/boulder_01_arm_1k.jpg",
+      "bytes": 659386,
+      "source": "Poly Haven (https://polyhaven.com/a/boulder_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "boulder_01_diff_1k.jpg",
+      "path": "public/assets/models/polyhaven/boulder_01/textures/boulder_01_diff_1k.jpg",
+      "bytes": 987467,
+      "source": "Poly Haven (https://polyhaven.com/a/boulder_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "boulder_01_nor_gl_1k.jpg",
+      "path": "public/assets/models/polyhaven/boulder_01/textures/boulder_01_nor_gl_1k.jpg",
+      "bytes": 1183552,
+      "source": "Poly Haven (https://polyhaven.com/a/boulder_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "calathea_orbifolia_01.bin",
+      "path": "public/assets/models/polyhaven/calathea_orbifolia_01/calathea_orbifolia_01.bin",
+      "bytes": 407968,
+      "source": "Poly Haven (https://polyhaven.com/a/calathea_orbifolia_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "calathea_orbifolia_01_1k.gltf",
+      "path": "public/assets/models/polyhaven/calathea_orbifolia_01/calathea_orbifolia_01_1k.gltf",
+      "bytes": 9309,
+      "source": "Poly Haven (https://polyhaven.com/a/calathea_orbifolia_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "calathea_orbifolia_01_arm_1k.jpg",
+      "path": "public/assets/models/polyhaven/calathea_orbifolia_01/textures/calathea_orbifolia_01_arm_1k.jpg",
+      "bytes": 421555,
+      "source": "Poly Haven (https://polyhaven.com/a/calathea_orbifolia_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "calathea_orbifolia_01_diff_1k.jpg",
+      "path": "public/assets/models/polyhaven/calathea_orbifolia_01/textures/calathea_orbifolia_01_diff_1k.jpg",
+      "bytes": 455819,
+      "source": "Poly Haven (https://polyhaven.com/a/calathea_orbifolia_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "calathea_orbifolia_01_nor_gl_1k.jpg",
+      "path": "public/assets/models/polyhaven/calathea_orbifolia_01/textures/calathea_orbifolia_01_nor_gl_1k.jpg",
+      "bytes": 581558,
+      "source": "Poly Haven (https://polyhaven.com/a/calathea_orbifolia_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "fern_02.bin",
+      "path": "public/assets/models/polyhaven/fern_02/fern_02.bin",
+      "bytes": 176176,
+      "source": "Poly Haven (https://polyhaven.com/a/fern_02)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "fern_02_1k.gltf",
+      "path": "public/assets/models/polyhaven/fern_02/fern_02_1k.gltf",
+      "bytes": 6899,
+      "source": "Poly Haven (https://polyhaven.com/a/fern_02)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "fern_02_arm_1k.jpg",
+      "path": "public/assets/models/polyhaven/fern_02/textures/fern_02_arm_1k.jpg",
+      "bytes": 280359,
+      "source": "Poly Haven (https://polyhaven.com/a/fern_02)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "fern_02_diff_1k.jpg",
+      "path": "public/assets/models/polyhaven/fern_02/textures/fern_02_diff_1k.jpg",
+      "bytes": 315705,
+      "source": "Poly Haven (https://polyhaven.com/a/fern_02)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "fern_02_nor_gl_1k.jpg",
+      "path": "public/assets/models/polyhaven/fern_02/textures/fern_02_nor_gl_1k.jpg",
+      "bytes": 367222,
+      "source": "Poly Haven (https://polyhaven.com/a/fern_02)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "pachira_aquatica_01.bin",
+      "path": "public/assets/models/polyhaven/pachira_aquatica_01/pachira_aquatica_01.bin",
+      "bytes": 2036788,
+      "source": "Poly Haven (https://polyhaven.com/a/pachira_aquatica_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "pachira_aquatica_01_1k.gltf",
+      "path": "public/assets/models/polyhaven/pachira_aquatica_01/pachira_aquatica_01_1k.gltf",
+      "bytes": 13730,
+      "source": "Poly Haven (https://polyhaven.com/a/pachira_aquatica_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "pachira_aquatica_01_bark_arm_1k.jpg",
+      "path": "public/assets/models/polyhaven/pachira_aquatica_01/textures/pachira_aquatica_01_bark_arm_1k.jpg",
+      "bytes": 588614,
+      "source": "Poly Haven (https://polyhaven.com/a/pachira_aquatica_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "pachira_aquatica_01_bark_diff_1k.jpg",
+      "path": "public/assets/models/polyhaven/pachira_aquatica_01/textures/pachira_aquatica_01_bark_diff_1k.jpg",
+      "bytes": 592488,
+      "source": "Poly Haven (https://polyhaven.com/a/pachira_aquatica_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "pachira_aquatica_01_bark_nor_gl_1k.jpg",
+      "path": "public/assets/models/polyhaven/pachira_aquatica_01/textures/pachira_aquatica_01_bark_nor_gl_1k.jpg",
+      "bytes": 723624,
+      "source": "Poly Haven (https://polyhaven.com/a/pachira_aquatica_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "pachira_aquatica_01_leaves_arm_1k.jpg",
+      "path": "public/assets/models/polyhaven/pachira_aquatica_01/textures/pachira_aquatica_01_leaves_arm_1k.jpg",
+      "bytes": 372937,
+      "source": "Poly Haven (https://polyhaven.com/a/pachira_aquatica_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "pachira_aquatica_01_leaves_diff_1k.jpg",
+      "path": "public/assets/models/polyhaven/pachira_aquatica_01/textures/pachira_aquatica_01_leaves_diff_1k.jpg",
+      "bytes": 320484,
+      "source": "Poly Haven (https://polyhaven.com/a/pachira_aquatica_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "pachira_aquatica_01_leaves_nor_gl_1k.jpg",
+      "path": "public/assets/models/polyhaven/pachira_aquatica_01/textures/pachira_aquatica_01_leaves_nor_gl_1k.jpg",
+      "bytes": 490166,
+      "source": "Poly Haven (https://polyhaven.com/a/pachira_aquatica_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "rock_moss_set_01.bin",
+      "path": "public/assets/models/polyhaven/rock_moss_set_01/rock_moss_set_01.bin",
+      "bytes": 1466380,
+      "source": "Poly Haven (https://polyhaven.com/a/rock_moss_set_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "rock_moss_set_01_1k.gltf",
+      "path": "public/assets/models/polyhaven/rock_moss_set_01/rock_moss_set_01_1k.gltf",
+      "bytes": 9987,
+      "source": "Poly Haven (https://polyhaven.com/a/rock_moss_set_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "rock_moss_set_01_diff_1k.jpg",
+      "path": "public/assets/models/polyhaven/rock_moss_set_01/textures/rock_moss_set_01_diff_1k.jpg",
+      "bytes": 168099,
+      "source": "Poly Haven (https://polyhaven.com/a/rock_moss_set_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "rock_moss_set_01_nor_gl_1k.jpg",
+      "path": "public/assets/models/polyhaven/rock_moss_set_01/textures/rock_moss_set_01_nor_gl_1k.jpg",
+      "bytes": 209975,
+      "source": "Poly Haven (https://polyhaven.com/a/rock_moss_set_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "rock_moss_set_01_rough_1k.jpg",
+      "path": "public/assets/models/polyhaven/rock_moss_set_01/textures/rock_moss_set_01_rough_1k.jpg",
+      "bytes": 82624,
+      "source": "Poly Haven (https://polyhaven.com/a/rock_moss_set_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "shrub_01.bin",
+      "path": "public/assets/models/polyhaven/shrub_01/shrub_01.bin",
+      "bytes": 5239664,
+      "source": "Poly Haven (https://polyhaven.com/a/shrub_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "shrub_01_1k.gltf",
+      "path": "public/assets/models/polyhaven/shrub_01/shrub_01_1k.gltf",
+      "bytes": 2895,
+      "source": "Poly Haven (https://polyhaven.com/a/shrub_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "shrub_01_arm_1k.jpg",
+      "path": "public/assets/models/polyhaven/shrub_01/textures/shrub_01_arm_1k.jpg",
+      "bytes": 386309,
+      "source": "Poly Haven (https://polyhaven.com/a/shrub_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "shrub_01_diff_1k.jpg",
+      "path": "public/assets/models/polyhaven/shrub_01/textures/shrub_01_diff_1k.jpg",
+      "bytes": 502162,
+      "source": "Poly Haven (https://polyhaven.com/a/shrub_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "shrub_01_nor_gl_1k.jpg",
+      "path": "public/assets/models/polyhaven/shrub_01/textures/shrub_01_nor_gl_1k.jpg",
+      "bytes": 746497,
+      "source": "Poly Haven (https://polyhaven.com/a/shrub_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "tree_stump_01_arm_1k.jpg",
+      "path": "public/assets/models/polyhaven/tree_stump_01/textures/tree_stump_01_arm_1k.jpg",
+      "bytes": 825646,
+      "source": "Poly Haven (https://polyhaven.com/a/tree_stump_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "tree_stump_01_diff_1k.jpg",
+      "path": "public/assets/models/polyhaven/tree_stump_01/textures/tree_stump_01_diff_1k.jpg",
+      "bytes": 907451,
+      "source": "Poly Haven (https://polyhaven.com/a/tree_stump_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "tree_stump_01_nor_gl_1k.jpg",
+      "path": "public/assets/models/polyhaven/tree_stump_01/textures/tree_stump_01_nor_gl_1k.jpg",
+      "bytes": 1238404,
+      "source": "Poly Haven (https://polyhaven.com/a/tree_stump_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "tree_stump_01.bin",
+      "path": "public/assets/models/polyhaven/tree_stump_01/tree_stump_01.bin",
+      "bytes": 965380,
+      "source": "Poly Haven (https://polyhaven.com/a/tree_stump_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "tree_stump_01_1k.gltf",
+      "path": "public/assets/models/polyhaven/tree_stump_01/tree_stump_01_1k.gltf",
+      "bytes": 2793,
+      "source": "Poly Haven (https://polyhaven.com/a/tree_stump_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_barrels_01_barrel01_arm_1k.jpg",
+      "path": "public/assets/models/polyhaven/wooden_barrels_01/textures/wooden_barrels_01_barrel01_arm_1k.jpg",
+      "bytes": 852652,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_barrels_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_barrels_01_barrel01_diff_1k.jpg",
+      "path": "public/assets/models/polyhaven/wooden_barrels_01/textures/wooden_barrels_01_barrel01_diff_1k.jpg",
+      "bytes": 605063,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_barrels_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_barrels_01_barrel01_nor_gl_1k.jpg",
+      "path": "public/assets/models/polyhaven/wooden_barrels_01/textures/wooden_barrels_01_barrel01_nor_gl_1k.jpg",
+      "bytes": 538634,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_barrels_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_barrels_01_barrel02_arm_1k.jpg",
+      "path": "public/assets/models/polyhaven/wooden_barrels_01/textures/wooden_barrels_01_barrel02_arm_1k.jpg",
+      "bytes": 848051,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_barrels_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_barrels_01_barrel02_diff_1k.jpg",
+      "path": "public/assets/models/polyhaven/wooden_barrels_01/textures/wooden_barrels_01_barrel02_diff_1k.jpg",
+      "bytes": 618495,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_barrels_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_barrels_01_barrel02_nor_gl_1k.jpg",
+      "path": "public/assets/models/polyhaven/wooden_barrels_01/textures/wooden_barrels_01_barrel02_nor_gl_1k.jpg",
+      "bytes": 555954,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_barrels_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_barrels_01_pieces_arm_1k.jpg",
+      "path": "public/assets/models/polyhaven/wooden_barrels_01/textures/wooden_barrels_01_pieces_arm_1k.jpg",
+      "bytes": 904545,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_barrels_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_barrels_01_pieces_diff_1k.jpg",
+      "path": "public/assets/models/polyhaven/wooden_barrels_01/textures/wooden_barrels_01_pieces_diff_1k.jpg",
+      "bytes": 672604,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_barrels_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_barrels_01_pieces_nor_gl_1k.jpg",
+      "path": "public/assets/models/polyhaven/wooden_barrels_01/textures/wooden_barrels_01_pieces_nor_gl_1k.jpg",
+      "bytes": 620276,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_barrels_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_barrels_01.bin",
+      "path": "public/assets/models/polyhaven/wooden_barrels_01/wooden_barrels_01.bin",
+      "bytes": 1243556,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_barrels_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_barrels_01_1k.gltf",
+      "path": "public/assets/models/polyhaven/wooden_barrels_01/wooden_barrels_01_1k.gltf",
+      "bytes": 31017,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_barrels_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_crate_01_arm_1k.jpg",
+      "path": "public/assets/models/polyhaven/wooden_crate_01/textures/wooden_crate_01_arm_1k.jpg",
+      "bytes": 776699,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_crate_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_crate_01_diff_1k.jpg",
+      "path": "public/assets/models/polyhaven/wooden_crate_01/textures/wooden_crate_01_diff_1k.jpg",
+      "bytes": 711292,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_crate_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_crate_01_nor_gl_1k.jpg",
+      "path": "public/assets/models/polyhaven/wooden_crate_01/textures/wooden_crate_01_nor_gl_1k.jpg",
+      "bytes": 594076,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_crate_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_crate_01.bin",
+      "path": "public/assets/models/polyhaven/wooden_crate_01/wooden_crate_01.bin",
+      "bytes": 189408,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_crate_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_crate_01_1k.gltf",
+      "path": "public/assets/models/polyhaven/wooden_crate_01/wooden_crate_01_1k.gltf",
+      "bytes": 5612,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_crate_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_ladder_arm_1k.jpg",
+      "path": "public/assets/models/polyhaven/wooden_ladder/textures/wooden_ladder_arm_1k.jpg",
+      "bytes": 798553,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_ladder)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_ladder_diff_1k.jpg",
+      "path": "public/assets/models/polyhaven/wooden_ladder/textures/wooden_ladder_diff_1k.jpg",
+      "bytes": 758088,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_ladder)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_ladder_nor_gl_1k.jpg",
+      "path": "public/assets/models/polyhaven/wooden_ladder/textures/wooden_ladder_nor_gl_1k.jpg",
+      "bytes": 750034,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_ladder)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_ladder.bin",
+      "path": "public/assets/models/polyhaven/wooden_ladder/wooden_ladder.bin",
+      "bytes": 282184,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_ladder)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "3D Model (Poly Haven Photogrammetry)",
+      "name": "wooden_ladder_1k.gltf",
+      "path": "public/assets/models/polyhaven/wooden_ladder/wooden_ladder_1k.gltf",
+      "bytes": 4390,
+      "source": "Poly Haven (https://polyhaven.com/a/wooden_ladder)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "Audio Recording",
+      "name": "elephant_call.ogg",
+      "path": "public/assets/audio/elephant_call.ogg",
+      "bytes": 18502,
+      "source": "Wikimedia Commons: File:Elephant voice - trumpeting.ogg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "category": "Audio Recording",
+      "name": "monkey_call.ogg",
+      "path": "public/assets/audio/monkey_call.ogg",
+      "bytes": 11955,
+      "source": "Wikimedia Commons: PLoS ONE Campbell's Monkeys (s005)",
+      "license": "CC BY 2.5"
+    },
+    {
+      "category": "Audio Recording",
+      "name": "music_danger.mp3",
+      "path": "public/assets/audio/music_danger.mp3",
+      "bytes": 2261576,
+      "source": "Wikimedia Commons: Cj Aist - Epic battle",
+      "license": "CC BY 3.0"
+    },
+    {
+      "category": "Audio Recording",
+      "name": "music_exploration.mp3",
+      "path": "public/assets/audio/music_exploration.mp3",
+      "bytes": 7440310,
+      "source": "Wikimedia Commons: Epic Drone Shots 001 by Sascha Ende",
+      "license": "CC BY 4.0"
+    },
+    {
+      "category": "Audio Recording",
+      "name": "ocean_waves.wav",
+      "path": "public/assets/audio/ocean_waves.wav",
+      "bytes": 4009004,
+      "source": "Wikimedia Commons: File:Sea waves.wav",
+      "license": "CC0 / Public Domain"
+    },
+    {
+      "category": "Audio Recording",
+      "name": "owl_hoot.wav",
+      "path": "public/assets/audio/owl_hoot.wav",
+      "bytes": 1441870,
+      "source": "Wikimedia Commons: File:Maghreb owl hooting.wav",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "category": "Audio Recording",
+      "name": "parrot_call.ogg",
+      "path": "public/assets/audio/parrot_call.ogg",
+      "bytes": 69470,
+      "source": "Wikimedia Commons: File:Australian Ringneck Parrot.ogg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "category": "Audio Recording",
+      "name": "rain_steady.ogg",
+      "path": "public/assets/audio/rain_steady.ogg",
+      "bytes": 431968,
+      "source": "Wikimedia Commons: File:Sound of rain.ogg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "category": "Audio Recording",
+      "name": "rain_storm.ogg",
+      "path": "public/assets/audio/rain_storm.ogg",
+      "bytes": 771989,
+      "source": "Wikimedia Commons: File:Rain and thunder (1).ogg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "category": "Audio Recording",
+      "name": "rainforest_bird1.ogg",
+      "path": "public/assets/audio/rainforest_bird1.ogg",
+      "bytes": 54303,
+      "source": "Wikimedia Commons: PLoS ONE Tropical Bird Song (s002)",
+      "license": "CC BY 2.5"
+    },
+    {
+      "category": "Audio Recording",
+      "name": "rainforest_bird2.ogg",
+      "path": "public/assets/audio/rainforest_bird2.ogg",
+      "bytes": 21337,
+      "source": "Wikimedia Commons: PLoS ONE Tropical Bird Song (s004)",
+      "license": "CC BY 2.5"
+    },
+    {
+      "category": "Audio Recording",
+      "name": "thunder.ogg",
+      "path": "public/assets/audio/thunder.ogg",
+      "bytes": 1066712,
+      "source": "Wikimedia Commons: File:Booming Thunder 2023-10-09 2-07-34 am.ogg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "category": "Audio Recording",
+      "name": "waterfall_birds.wav",
+      "path": "public/assets/audio/waterfall_birds.wav",
+      "bytes": 7238352,
+      "source": "Wikimedia Commons: File:Waterfall and birds sounds.wav",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "category": "HDRI Sky Environment (1K)",
+      "name": "kiara_1_dawn_1k.hdr",
+      "path": "public/assets/hdri/kiara_1_dawn_1k.hdr",
+      "bytes": 1475077,
+      "source": "Poly Haven (https://polyhaven.com/a/kiara_1_dawn)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "HDRI Sky Environment (1K)",
+      "name": "syferfontein_1d_clear_puresky_1k.hdr",
+      "path": "public/assets/hdri/syferfontein_1d_clear_puresky_1k.hdr",
+      "bytes": 1121338,
+      "source": "Poly Haven (https://polyhaven.com/a/syferfontein_1d_clear_puresky)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "aerial_beach_01_diff_1k.jpg",
+      "path": "public/assets/textures/aerial_beach_01/aerial_beach_01_diff_1k.jpg",
+      "bytes": 115382,
+      "source": "Poly Haven (https://polyhaven.com/a/aerial_beach_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "aerial_beach_01_nor_gl_1k.jpg",
+      "path": "public/assets/textures/aerial_beach_01/aerial_beach_01_nor_gl_1k.jpg",
+      "bytes": 262878,
+      "source": "Poly Haven (https://polyhaven.com/a/aerial_beach_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "aerial_beach_01_rough_1k.jpg",
+      "path": "public/assets/textures/aerial_beach_01/aerial_beach_01_rough_1k.jpg",
+      "bytes": 155774,
+      "source": "Poly Haven (https://polyhaven.com/a/aerial_beach_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "aerial_grass_rock_diff_1k.jpg",
+      "path": "public/assets/textures/aerial_grass_rock/aerial_grass_rock_diff_1k.jpg",
+      "bytes": 666655,
+      "source": "Poly Haven (https://polyhaven.com/a/aerial_grass_rock)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "aerial_grass_rock_nor_gl_1k.jpg",
+      "path": "public/assets/textures/aerial_grass_rock/aerial_grass_rock_nor_gl_1k.jpg",
+      "bytes": 904956,
+      "source": "Poly Haven (https://polyhaven.com/a/aerial_grass_rock)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "aerial_grass_rock_rough_1k.jpg",
+      "path": "public/assets/textures/aerial_grass_rock/aerial_grass_rock_rough_1k.jpg",
+      "bytes": 362214,
+      "source": "Poly Haven (https://polyhaven.com/a/aerial_grass_rock)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "aerial_rocks_02_diff_1k.jpg",
+      "path": "public/assets/textures/aerial_rocks_02/aerial_rocks_02_diff_1k.jpg",
+      "bytes": 785923,
+      "source": "Poly Haven (https://polyhaven.com/a/aerial_rocks_02)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "aerial_rocks_02_nor_gl_1k.jpg",
+      "path": "public/assets/textures/aerial_rocks_02/aerial_rocks_02_nor_gl_1k.jpg",
+      "bytes": 1177932,
+      "source": "Poly Haven (https://polyhaven.com/a/aerial_rocks_02)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "aerial_rocks_02_rough_1k.jpg",
+      "path": "public/assets/textures/aerial_rocks_02/aerial_rocks_02_rough_1k.jpg",
+      "bytes": 381745,
+      "source": "Poly Haven (https://polyhaven.com/a/aerial_rocks_02)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "bark_brown_01_diff_1k.jpg",
+      "path": "public/assets/textures/bark_brown_01/bark_brown_01_diff_1k.jpg",
+      "bytes": 729893,
+      "source": "Poly Haven (https://polyhaven.com/a/bark_brown_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "bark_brown_01_nor_gl_1k.jpg",
+      "path": "public/assets/textures/bark_brown_01/bark_brown_01_nor_gl_1k.jpg",
+      "bytes": 1226534,
+      "source": "Poly Haven (https://polyhaven.com/a/bark_brown_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "bark_brown_01_rough_1k.jpg",
+      "path": "public/assets/textures/bark_brown_01/bark_brown_01_rough_1k.jpg",
+      "bytes": 201307,
+      "source": "Poly Haven (https://polyhaven.com/a/bark_brown_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "box_profile_metal_sheet_diff_1k.jpg",
+      "path": "public/assets/textures/box_profile_metal_sheet/box_profile_metal_sheet_diff_1k.jpg",
+      "bytes": 346711,
+      "source": "Poly Haven (https://polyhaven.com/a/box_profile_metal_sheet)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "box_profile_metal_sheet_nor_gl_1k.jpg",
+      "path": "public/assets/textures/box_profile_metal_sheet/box_profile_metal_sheet_nor_gl_1k.jpg",
+      "bytes": 550993,
+      "source": "Poly Haven (https://polyhaven.com/a/box_profile_metal_sheet)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "box_profile_metal_sheet_rough_1k.jpg",
+      "path": "public/assets/textures/box_profile_metal_sheet/box_profile_metal_sheet_rough_1k.jpg",
+      "bytes": 598232,
+      "source": "Poly Haven (https://polyhaven.com/a/box_profile_metal_sheet)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "brick_moss_001_diff_1k.jpg",
+      "path": "public/assets/textures/brick_moss_001/brick_moss_001_diff_1k.jpg",
+      "bytes": 248015,
+      "source": "Poly Haven (https://polyhaven.com/a/brick_moss_001)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "brick_moss_001_nor_gl_1k.jpg",
+      "path": "public/assets/textures/brick_moss_001/brick_moss_001_nor_gl_1k.jpg",
+      "bytes": 267457,
+      "source": "Poly Haven (https://polyhaven.com/a/brick_moss_001)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "brick_moss_001_rough_1k.jpg",
+      "path": "public/assets/textures/brick_moss_001/brick_moss_001_rough_1k.jpg",
+      "bytes": 159172,
+      "source": "Poly Haven (https://polyhaven.com/a/brick_moss_001)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "brown_mud_leaves_01_diff_1k.jpg",
+      "path": "public/assets/textures/brown_mud_leaves_01/brown_mud_leaves_01_diff_1k.jpg",
+      "bytes": 1206953,
+      "source": "Poly Haven (https://polyhaven.com/a/brown_mud_leaves_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "brown_mud_leaves_01_nor_gl_1k.jpg",
+      "path": "public/assets/textures/brown_mud_leaves_01/brown_mud_leaves_01_nor_gl_1k.jpg",
+      "bytes": 1486072,
+      "source": "Poly Haven (https://polyhaven.com/a/brown_mud_leaves_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "brown_mud_leaves_01_rough_1k.jpg",
+      "path": "public/assets/textures/brown_mud_leaves_01/brown_mud_leaves_01_rough_1k.jpg",
+      "bytes": 644332,
+      "source": "Poly Haven (https://polyhaven.com/a/brown_mud_leaves_01)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "brown_planks_09_diff_1k.jpg",
+      "path": "public/assets/textures/brown_planks_09/brown_planks_09_diff_1k.jpg",
+      "bytes": 763538,
+      "source": "Poly Haven (https://polyhaven.com/a/brown_planks_09)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "brown_planks_09_nor_gl_1k.jpg",
+      "path": "public/assets/textures/brown_planks_09/brown_planks_09_nor_gl_1k.jpg",
+      "bytes": 730600,
+      "source": "Poly Haven (https://polyhaven.com/a/brown_planks_09)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "brown_planks_09_rough_1k.jpg",
+      "path": "public/assets/textures/brown_planks_09/brown_planks_09_rough_1k.jpg",
+      "bytes": 286034,
+      "source": "Poly Haven (https://polyhaven.com/a/brown_planks_09)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "byzantine_stone_wall_diff_1k.jpg",
+      "path": "public/assets/textures/byzantine_stone_wall/byzantine_stone_wall_diff_1k.jpg",
+      "bytes": 951144,
+      "source": "Poly Haven (https://polyhaven.com/a/byzantine_stone_wall)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "byzantine_stone_wall_nor_gl_1k.jpg",
+      "path": "public/assets/textures/byzantine_stone_wall/byzantine_stone_wall_nor_gl_1k.jpg",
+      "bytes": 1146414,
+      "source": "Poly Haven (https://polyhaven.com/a/byzantine_stone_wall)",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "category": "PBR Texture (1K)",
+      "name": "byzantine_stone_wall_rough_1k.jpg",
+      "path": "public/assets/textures/byzantine_stone_wall/byzantine_stone_wall_rough_1k.jpg",
+      "bytes": 506809,
+      "source": "Poly Haven (https://polyhaven.com/a/byzantine_stone_wall)",
+      "license": "CC0 1.0 Public Domain"
+    }
+  ]
+}
