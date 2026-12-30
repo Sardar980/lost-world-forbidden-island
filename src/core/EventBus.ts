@@ -14,7 +14,8 @@ export interface GameEvents {
   'wildlife:alert': { species: string; danger: boolean; distance: number };
   'toast:show': { title: string; message: string; tone?: 'info' | 'gold' | 'danger' | 'success' };
   'audio:footstep': { surface: 'grass' | 'sand' | 'rock' | 'water' | 'wood'; sprint: boolean };
-  'audio:sfx': { kind: 'pickup' | 'craft' | 'mission' | 'door' | 'puzzle' | 'splash' | 'thunder' | 'hurt' | 'ui_click' };
+  'audio:sfx': { kind: 'pickup' | 'craft' | 'mission' | 'door' | 'puzzle' | 'splash' | 'thunder' | 'hurt' | 'ui_click' | 'oar_dip' | 'oar_pull' | 'boat_board' | 'boat_creak' | 'predator_growl' };
+  'boat:telemetry': { active: boolean; state: string; speedKnots: number; braking: boolean; powerStroke: boolean; boatName: string } | null;
   'save:completed': { slotId: string; auto: boolean };
 }
 

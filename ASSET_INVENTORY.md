@@ -1,9 +1,9 @@
-# Asset Inventory & Licensing — LOST WORLD: THE FORBIDDEN ISLAND
+# Asset Inventory & Licensing — LOST WORLD: THE FORBIDDEN ISLAND (v2.0)
 
 CREATED BY SARDAR MOBEEN • MOBEEN DIGITAL SOLUTIONS
 
-**Verified Asset Count:** 132 files  
-**Total Verified Asset Size:** 83.58 MB (87,635,973 bytes)
+**Verified Asset Count:** 135 files  
+**Total Verified Asset Size:** 84.27 MB (88,365,513 bytes)
 
 | Category | Asset | Path | Size | Source | License |
 |---|---|---|---:|---|---|
@@ -97,10 +97,12 @@ CREATED BY SARDAR MOBEEN • MOBEEN DIGITAL SOLUTIONS
 | 3D Model (Poly Haven Photogrammetry) | wooden_ladder_nor_gl_1k.jpg | `public/assets/models/polyhaven/wooden_ladder/textures/wooden_ladder_nor_gl_1k.jpg` | 732.5 KB | Poly Haven (https://polyhaven.com/a/wooden_ladder) | CC0 1.0 Public Domain |
 | 3D Model (Poly Haven Photogrammetry) | wooden_ladder.bin | `public/assets/models/polyhaven/wooden_ladder/wooden_ladder.bin` | 275.6 KB | Poly Haven (https://polyhaven.com/a/wooden_ladder) | CC0 1.0 Public Domain |
 | 3D Model (Poly Haven Photogrammetry) | wooden_ladder_1k.gltf | `public/assets/models/polyhaven/wooden_ladder/wooden_ladder_1k.gltf` | 4.3 KB | Poly Haven (https://polyhaven.com/a/wooden_ladder) | CC0 1.0 Public Domain |
+| Audio Recording | cave_drips.ogg | `public/assets/audio/cave_drips.ogg` | 302.1 KB | Wikimedia Commons: File:Water drops dripping.ogg (Added v2.0) | CC BY-SA 3.0 |
 | Audio Recording | elephant_call.ogg | `public/assets/audio/elephant_call.ogg` | 18.1 KB | Wikimedia Commons: File:Elephant voice - trumpeting.ogg | CC BY-SA 3.0 |
 | Audio Recording | monkey_call.ogg | `public/assets/audio/monkey_call.ogg` | 11.7 KB | Wikimedia Commons: PLoS ONE Campbell's Monkeys (s005) | CC BY 2.5 |
 | Audio Recording | music_danger.mp3 | `public/assets/audio/music_danger.mp3` | 2.16 MB | Wikimedia Commons: Cj Aist - Epic battle | CC BY 3.0 |
 | Audio Recording | music_exploration.mp3 | `public/assets/audio/music_exploration.mp3` | 7.10 MB | Wikimedia Commons: Epic Drone Shots 001 by Sascha Ende | CC BY 4.0 |
+| Audio Recording | night_crickets.ogg | `public/assets/audio/night_crickets.ogg` | 20.5 KB | Wikimedia Commons: PLoS ONE Complex Scenes Crickets s013 (Added v2.0) | CC BY 2.5 |
 | Audio Recording | ocean_waves.wav | `public/assets/audio/ocean_waves.wav` | 3.82 MB | Wikimedia Commons: File:Sea waves.wav | CC0 / Public Domain |
 | Audio Recording | owl_hoot.wav | `public/assets/audio/owl_hoot.wav` | 1.38 MB | Wikimedia Commons: File:Maghreb owl hooting.wav | CC BY-SA 4.0 |
 | Audio Recording | parrot_call.ogg | `public/assets/audio/parrot_call.ogg` | 67.8 KB | Wikimedia Commons: File:Australian Ringneck Parrot.ogg | CC BY-SA 3.0 |
@@ -110,6 +112,7 @@ CREATED BY SARDAR MOBEEN • MOBEEN DIGITAL SOLUTIONS
 | Audio Recording | rainforest_bird2.ogg | `public/assets/audio/rainforest_bird2.ogg` | 20.8 KB | Wikimedia Commons: PLoS ONE Tropical Bird Song (s004) | CC BY 2.5 |
 | Audio Recording | thunder.ogg | `public/assets/audio/thunder.ogg` | 1.02 MB | Wikimedia Commons: File:Booming Thunder 2023-10-09 2-07-34 am.ogg | CC BY-SA 4.0 |
 | Audio Recording | waterfall_birds.wav | `public/assets/audio/waterfall_birds.wav` | 6.90 MB | Wikimedia Commons: File:Waterfall and birds sounds.wav | CC BY-SA 4.0 |
+| Audio Recording | wind_ambience.ogg | `public/assets/audio/wind_ambience.ogg` | 389.8 KB | Wikimedia Commons: File:Wind blowing.ogg (Added v2.0) | CC BY-SA 4.0 |
 | HDRI Sky Environment (1K) | kiara_1_dawn_1k.hdr | `public/assets/hdri/kiara_1_dawn_1k.hdr` | 1.41 MB | Poly Haven (https://polyhaven.com/a/kiara_1_dawn) | CC0 1.0 Public Domain |
 | HDRI Sky Environment (1K) | syferfontein_1d_clear_puresky_1k.hdr | `public/assets/hdri/syferfontein_1d_clear_puresky_1k.hdr` | 1.07 MB | Poly Haven (https://polyhaven.com/a/syferfontein_1d_clear_puresky) | CC0 1.0 Public Domain |
 | PBR Texture (1K) | aerial_beach_01_diff_1k.jpg | `public/assets/textures/aerial_beach_01/aerial_beach_01_diff_1k.jpg` | 112.7 KB | Poly Haven (https://polyhaven.com/a/aerial_beach_01) | CC0 1.0 Public Domain |

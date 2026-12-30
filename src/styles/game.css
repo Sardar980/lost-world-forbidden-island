@@ -402,6 +402,25 @@ html, body, #game-root {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* Live Boat Rowing Telemetry Bar */
+.boat-hud {
+  position: absolute;
+  bottom: 148px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(7, 19, 22, 0.88);
+  border: 1px solid var(--cyan);
+  border-radius: 99px;
+  padding: 7px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
 /* Contextual Interaction Prompt */
 .interact-prompt {
   position: absolute;

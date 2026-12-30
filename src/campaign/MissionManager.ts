@@ -148,12 +148,13 @@ export class MissionManager {
     if (changed) this.evaluateCurrentMission();
   }
 
-  onCrafted(): void {
+  onCrafted(craftedItemId?: string): void {
     const m = this.getCurrentMission();
     if (!m) return;
     let changed = false;
     for (const obj of m.objectives) {
       if (!obj.completed && obj.type === 'craft_item') {
+        if (obj.targetId && craftedItemId && obj.targetId !== craftedItemId) continue;
         obj.currentCount = (obj.currentCount ?? 0) + 1;
         if (obj.currentCount >= (obj.targetCount ?? 1)) {
           obj.completed = true;
@@ -257,10 +258,10 @@ export class MissionManager {
     const activeObj = this.getActiveObjective();
 
     if (activeObj && activeObj.targetX !== undefined && activeObj.targetZ !== undefined) {
-      // Check reach_location completion
-      if (activeObj.type === 'reach_location') {
+      // Check reach_location and navigate_boat completion
+      if (activeObj.type === 'reach_location' || activeObj.type === 'navigate_boat') {
         const dist = Math.hypot(playerPos.x - activeObj.targetX, playerPos.z - activeObj.targetZ);
-        if (dist <= (activeObj.targetRadius ?? 22)) {
+        if (dist <= (activeObj.targetRadius ?? 24)) {
           activeObj.completed = true;
           this.evaluateCurrentMission();
         }

@@ -52,10 +52,11 @@ export class TerrainChunkManager {
       vertexColors: true,
       map: activeSet?.map ?? null,
       normalMap: activeSet?.normalMap ?? null,
-      normalScale: new THREE.Vector2(1.15, 1.15),
+      normalScale: new THREE.Vector2(1.42, 1.42),
       roughnessMap: activeSet?.roughnessMap ?? null,
-      roughness: 0.92,
-      metalness: 0.02,
+      roughness: 0.88,
+      metalness: 0.04,
+      envMapIntensity: 0.72,
     });
   }
 
@@ -65,66 +66,72 @@ export class TerrainChunkManager {
   }
 
   private computeVertexColor(x: number, y: number, z: number, slope: number, out: THREE.Color): void {
-    // Rich biome-aware PBR vertex tinting that modulates Poly Haven ground texture naturally
-    if (y < WATER_LEVEL - 0.5) {
-      // Wet seabed / riverbed silt
-      out.setRGB(0.36, 0.44, 0.4);
+    // Rich biome-aware PBR vertex tinting with realistic wet-shoreline transition
+    if (y < WATER_LEVEL - 0.6) {
+      // Deep turquoise seabed / river silt
+      out.setRGB(0.24, 0.38, 0.36);
       return;
     }
-    if (y < 2.2) {
-      // Warm tropical beach sand
-      const t = Math.max(0, Math.min(1, (y + 0.5) / 2.7));
-      out.setRGB(0.75 + t * 0.28, 0.68 + t * 0.24, 0.5 + t * 0.16);
+    if (y < WATER_LEVEL + 0.55) {
+      // Wet darkened tidal sand / river bank
+      const wt = Math.max(0, Math.min(1, (y + 0.6) / 1.15));
+      out.setRGB(0.46 + wt * 0.28, 0.43 + wt * 0.24, 0.32 + wt * 0.17);
       return;
     }
-    if (slope > 0.30 || y > 40) {
-      // Granite cliff / mountain rock
-      const snowHint = y > 58 ? Math.min(0.28, (y - 58) / 30) : 0;
-      out.setRGB(0.56 + snowHint, 0.55 + snowHint, 0.53 + snowHint);
+    if (y < 2.65) {
+      // Sun-bleached tropical beach sand blending softly into grass line
+      const t = Math.max(0, Math.min(1, (y - 0.55) / 2.1));
+      out.setRGB(0.84 + t * 0.14, 0.77 + t * 0.12, 0.57 + t * 0.06);
+      return;
+    }
+    if (slope > 0.28 || y > 38) {
+      // Exposed basalt/granite mountain cliff rock
+      const highAlt = y > 54 ? Math.min(0.24, (y - 54) / 32) : 0;
+      out.setRGB(0.48 + highAlt, 0.48 + highAlt, 0.47 + highAlt);
       return;
     }
 
     const biome = this.field.getBiomeIdAt(x, z);
     switch (biome) {
       case 'ancient_jungle':
-        out.setRGB(0.45, 0.64, 0.38);
+        out.setRGB(0.38, 0.58, 0.32);
         break;
       case 'tropical_rainforest':
-        out.setRGB(0.56, 0.78, 0.44);
+        out.setRGB(0.48, 0.74, 0.38);
         break;
       case 'wildlife_sanctuary':
-        out.setRGB(0.66, 0.88, 0.46);
+        out.setRGB(0.62, 0.86, 0.42);
         break;
       case 'underground_caves':
-        out.setRGB(0.42, 0.47, 0.49);
+        out.setRGB(0.36, 0.42, 0.45);
         break;
       case 'ancient_temple_ruins':
-        out.setRGB(0.74, 0.71, 0.56);
+        out.setRGB(0.72, 0.68, 0.52);
         break;
       case 'abandoned_research_complex':
-        out.setRGB(0.64, 0.68, 0.56);
+        out.setRGB(0.58, 0.63, 0.52);
         break;
       case 'forbidden_valley':
-        out.setRGB(0.46, 0.52, 0.45);
+        out.setRGB(0.38, 0.45, 0.39);
         break;
       case 'hidden_archaeology':
-        out.setRGB(0.84, 0.76, 0.58);
+        out.setRGB(0.82, 0.74, 0.55);
         break;
       case 'mountain_wilderness':
-        out.setRGB(0.58, 0.62, 0.55);
+        out.setRGB(0.52, 0.57, 0.50);
         break;
       case 'waterfall_territory':
-        out.setRGB(0.52, 0.75, 0.52);
+        out.setRGB(0.44, 0.72, 0.48);
         break;
       default:
-        out.setRGB(0.62, 0.8, 0.48);
+        out.setRGB(0.56, 0.76, 0.44);
         break;
     }
 
-    // Subtle steep-slope rock blending
-    if (slope > 0.16) {
-      const rockT = Math.min(1, (slope - 0.16) / 0.15);
-      out.lerp(new THREE.Color(0.55, 0.53, 0.5), rockT);
+    // Subtle organic hillside rock strata on medium slopes
+    if (slope > 0.14) {
+      const rockT = Math.min(1, (slope - 0.14) / 0.15);
+      out.lerp(new THREE.Color(0.50, 0.49, 0.46), rockT * 0.85);
     }
   }
 

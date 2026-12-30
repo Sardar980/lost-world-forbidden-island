@@ -1,7 +1,7 @@
 {
-  "totalFiles": 132,
-  "totalBytes": 87635973,
-  "totalMB": 83.58,
+  "totalFiles": 135,
+  "totalBytes": 88365513,
+  "totalMB": 84.27,
   "assets": [
     {
       "category": "3D Animated Character (GLB)",
@@ -725,6 +725,14 @@
     },
     {
       "category": "Audio Recording",
+      "name": "cave_drips.ogg",
+      "path": "public/assets/audio/cave_drips.ogg",
+      "bytes": 309318,
+      "source": "Wikimedia Commons: File:Water drops dripping.ogg (Added v2.0)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "category": "Audio Recording",
       "name": "elephant_call.ogg",
       "path": "public/assets/audio/elephant_call.ogg",
       "bytes": 18502,
@@ -754,6 +762,14 @@
       "bytes": 7440310,
       "source": "Wikimedia Commons: Epic Drone Shots 001 by Sascha Ende",
       "license": "CC BY 4.0"
+    },
+    {
+      "category": "Audio Recording",
+      "name": "night_crickets.ogg",
+      "path": "public/assets/audio/night_crickets.ogg",
+      "bytes": 21026,
+      "source": "Wikimedia Commons: PLoS ONE Complex Scenes Crickets s013 (Added v2.0)",
+      "license": "CC BY 2.5"
     },
     {
       "category": "Audio Recording",
@@ -825,6 +841,14 @@
       "path": "public/assets/audio/waterfall_birds.wav",
       "bytes": 7238352,
       "source": "Wikimedia Commons: File:Waterfall and birds sounds.wav",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "category": "Audio Recording",
+      "name": "wind_ambience.ogg",
+      "path": "public/assets/audio/wind_ambience.ogg",
+      "bytes": 399196,
+      "source": "Wikimedia Commons: File:Wind blowing.ogg (Added v2.0)",
       "license": "CC BY-SA 4.0"
     },
     {

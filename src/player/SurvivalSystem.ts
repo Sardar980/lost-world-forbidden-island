@@ -81,6 +81,30 @@ export const CRAFTING_RECIPES: CraftingRecipe[] = [
       { itemId: 'fresh_water', name: 'Fresh Spring Water', count: 1 },
     ],
   },
+  {
+    id: 'craft_astrolabe_prism',
+    resultId: 'astrolabe_prism',
+    resultName: 'Celestial Astrolabe Prism',
+    resultCategory: 'quest',
+    resultDescription: 'Resonant quartz lens crafted from cave crystals to calibrate the Sunken Caldera Observatory.',
+    resultIcon: '🔮',
+    ingredients: [
+      { itemId: 'cave_crystal', name: 'Luminous Quartz Shard', count: 1 },
+      { itemId: 'hardwood_timber', name: 'Seasoned Island Timber', count: 1 },
+    ],
+  },
+  {
+    id: 'craft_signal_flares',
+    resultId: 'maritime_flare_pack',
+    resultName: 'Maritime Signal Flare Pack',
+    resultCategory: 'tool',
+    resultDescription: 'Waterproof flares for igniting offshore reef beacons and signaling rescue vessels.',
+    resultIcon: '🚨',
+    ingredients: [
+      { itemId: 'hardwood_timber', name: 'Seasoned Island Timber', count: 1 },
+      { itemId: 'medicinal_herb', name: 'Wild Medicinal Herbs', count: 1 },
+    ],
+  },
 ];
 
 export function createInitialStats(): PlayerSurvivalStats {

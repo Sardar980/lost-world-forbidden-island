@@ -4,6 +4,7 @@ import { CollectibleDefinition } from '../core/types';
 import { IslandTerrainField } from './IslandNoise';
 import { WATER_LEVEL } from './BiomeData';
 import { InteractionSystem } from './InteractionSystem';
+import { BoatEntity, BoatSystem } from '../vehicles/BoatSystem';
 
 export interface CylinderCollider {
   x: number;
@@ -26,13 +27,6 @@ export interface ZiplineRoute {
   id: string;
   start: THREE.Vector3;
   end: THREE.Vector3;
-}
-
-export interface BoatAnchor {
-  id: string;
-  mesh: THREE.Object3D;
-  position: THREE.Vector3;
-  yaw: number;
 }
 
 export const COLLECTIBLES: CollectibleDefinition[] = [
@@ -144,6 +138,61 @@ export const COLLECTIBLES: CollectibleDefinition[] = [
     z: 54,
     loreText: 'Sealed inside a waterproof canister: "Followed the river upstream past the rope bridge. Look behind the waterfall!"',
   },
+  // === ACT III / v2.0 MARITIME & DEEP-ISLAND DISCOVERIES ===
+  {
+    id: 'artefact_sextant',
+    type: 'artefact',
+    name: 'Mariner’s Brass Sextant',
+    region: 'coastal_beaches',
+    x: 160,
+    z: 445,
+    loreText: 'Engraved with the crest of the 1924 Survey Cutter "Albatross" — its brass vernier key unlocks the Smuggler’s Sea Vault on the western islet.',
+  },
+  {
+    id: 'treasure_atoll_chest',
+    type: 'treasure',
+    name: 'Lighthouse Keeper’s Strongbox',
+    region: 'coastal_beaches',
+    x: 168,
+    z: 440,
+    loreText: 'Salt-crusted bronze chest recovered beneath the Emerald Atoll Lighthouse containing storm flares and celestial lens prisms.',
+  },
+  {
+    id: 'doc_captain_log',
+    type: 'document',
+    name: 'Captain’s Waterproof Logbook',
+    region: 'coastal_beaches',
+    x: -185,
+    z: 425,
+    loreText: 'Recovered inside the Western Islet Smuggler’s Vault: "Lifeboat #2 reached the outer reefs safely. Light the Three Reef Beacons so the rescue ship clears the shoals!"',
+  },
+  {
+    id: 'artefact_abyss_pearl',
+    type: 'artefact',
+    name: 'Tidal Grotto Black Pearl',
+    region: 'coastal_beaches',
+    x: -194,
+    z: 432,
+    loreText: 'An iridescent sea-pearl formed inside the tidal cavern beneath the western basalt arch.',
+  },
+  {
+    id: 'artefact_astrolabe_chart',
+    type: 'map_fragment',
+    name: 'Celestial Observatory Star Chart',
+    region: 'mountain_wilderness',
+    x: 115,
+    z: -315,
+    loreText: 'Ancient bronze-inlaid sky chart linking the Forbidden Valley obelisk to the offshore lighthouse reef network.',
+  },
+  {
+    id: 'doc_observatory_notes',
+    type: 'document',
+    name: 'Dr. Vance’s Final Observatory Notes',
+    region: 'forbidden_valley',
+    x: 109,
+    z: -308,
+    loreText: 'Elena’s handwriting: "Once the Astrolabe rings align and the Three Reef Beacons burn bright, the coastal extraction corridor stays permanently clear."',
+  },
 ];
 
 function seededRand(seed: number): () => number {
@@ -159,6 +208,7 @@ export class FoliageAndPropsManager {
   private field: IslandTerrainField;
   private assets: AssetManager;
   private interactions: InteractionSystem;
+  private boatSystem: BoatSystem;
 
   private rootGroup = new THREE.Group();
   private foliageCells = new Map<string, THREE.Group>();
@@ -167,12 +217,13 @@ export class FoliageAndPropsManager {
   private animatedCrystals: THREE.Mesh[] = [];
   private towerBeacon: THREE.PointLight | null = null;
   private towerBeaconBulb: THREE.Mesh | null = null;
+  private lighthouseBeam: THREE.PointLight | null = null;
   private templePuzzlePillars: THREE.Mesh[] = [];
 
   public colliders: CylinderCollider[] = [];
   public ladders: LadderZone[] = [];
   public ziplines: ZiplineRoute[] = [];
-  public boats: BoatAnchor[] = [];
+  public boats: BoatEntity[] = [];
 
   private densityMultiplier = 1.0;
   private cullDistance = 360;
@@ -181,12 +232,14 @@ export class FoliageAndPropsManager {
     scene: THREE.Scene,
     field: IslandTerrainField,
     assets: AssetManager,
-    interactions: InteractionSystem
+    interactions: InteractionSystem,
+    boatSystem: BoatSystem
   ) {
     this.scene = scene;
     this.field = field;
     this.assets = assets;
     this.interactions = interactions;
+    this.boatSystem = boatSystem;
     this.rootGroup.name = 'WorldLandmarksAndFoliage';
     this.scene.add(this.rootGroup);
   }
@@ -784,6 +837,176 @@ export class FoliageAndPropsManager {
       }
     }
     this.addCampfire(-258, -14, 'campfire_sanctuary', 'Sanctuary Ranger Campfire');
+
+    // =========================================================================
+    // 13. NEW v2.0 AREA: EMERALD ATOLL & SUNKEN LIGHTHOUSE (160, 445) — Reachable by Boat!
+    // =========================================================================
+    const atollY = this.field.getHeight(160, 445);
+    // Weathered Stone Lighthouse Tower with glowing Fresnel Lantern Room
+    const lhBase = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 4.4, 19, 14), ancientWallMat);
+    lhBase.position.set(160, atollY + 9.5, 445);
+    lhBase.castShadow = true;
+    lhBase.receiveShadow = true;
+    this.rootGroup.add(lhBase);
+    this.colliders.push({ x: 160, z: 445, radius: 4.5, minY: atollY, maxY: atollY + 20 });
+
+    const lhGallery = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 3.6, 0.8, 14), metalMat);
+    lhGallery.position.set(160, atollY + 19.2, 445);
+    this.rootGroup.add(lhGallery);
+
+    const lhLantern = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.2, 2.2, 3.4, 12),
+      new THREE.MeshStandardMaterial({ color: 0xffe49a, emissive: 0xffb840, emissiveIntensity: 1.5, roughness: 0.15, transparent: true, opacity: 0.88 })
+    );
+    lhLantern.position.set(160, atollY + 21.3, 445);
+    this.rootGroup.add(lhLantern);
+
+    const lhCap = new THREE.Mesh(new THREE.ConeGeometry(2.7, 2.8, 12), metalMat);
+    lhCap.position.set(160, atollY + 24.4, 445);
+    this.rootGroup.add(lhCap);
+
+    this.lighthouseBeam = new THREE.PointLight(0xffd27a, 4.5, 85);
+    this.lighthouseBeam.position.set(160, atollY + 21.5, 445);
+    this.rootGroup.add(this.lighthouseBeam);
+
+    // Atoll Wooden Landing Dock & Reef Skiff
+    const atollDock = new THREE.Mesh(new THREE.BoxGeometry(14, 0.35, 4.2), woodMat);
+    atollDock.position.set(141, WATER_LEVEL + 1.05, 428);
+    this.rootGroup.add(atollDock);
+    this.spawnUsableBoat('boat_atoll', 'Emerald Atoll Reef Skiff', 132, 426, -Math.PI * 0.6, 'prop_rowboat');
+
+    // Lighthouse Fresnel Lens Mechanism (Mission 22)
+    const lhConsole = new THREE.Mesh(new THREE.BoxGeometry(1.6, 2.0, 1.2), metalMat);
+    lhConsole.position.set(154, atollY + 1.0, 442);
+    this.rootGroup.add(lhConsole);
+    this.interactions.register(
+      {
+        id: 'mechanism_lighthouse_lens',
+        type: 'mechanism',
+        label: 'Sunken Lighthouse Fresnel Lens Mechanism',
+        prompt: 'Repair & Ignite Lighthouse Lens Array',
+        x: 154,
+        y: atollY,
+        z: 442,
+        radius: 5.2,
+      },
+      lhConsole,
+      true
+    );
+
+    // =========================================================================
+    // 14. NEW v2.0 AREA: SMUGGLER'S SEA GROTTO & WESTERN ISLET (-185, 425) — Reachable by Boat!
+    // =========================================================================
+    const smgY = this.field.getHeight(-185, 425);
+    const smgDock = new THREE.Mesh(new THREE.BoxGeometry(14, 0.35, 4.2), woodMat);
+    smgDock.position.set(-162, WATER_LEVEL + 1.05, 414);
+    this.rootGroup.add(smgDock);
+
+    // Sea-Cave Stone Archway & Shipwreck Vault
+    const grottoArch = new THREE.Mesh(new THREE.TorusGeometry(8.5, 2.3, 8, 16, Math.PI), rockMat);
+    grottoArch.position.set(-185, smgY + 0.5, 425);
+    grottoArch.rotation.y = 0.5;
+    grottoArch.castShadow = true;
+    this.rootGroup.add(grottoArch);
+
+    const vaultDoor = new THREE.Mesh(new THREE.BoxGeometry(4.4, 4.2, 0.9), woodMat);
+    vaultDoor.position.set(-182, smgY + 2.1, 421);
+    vaultDoor.rotation.y = 0.5;
+    this.rootGroup.add(vaultDoor);
+    this.interactions.register(
+      {
+        id: 'door_smuggler_vault',
+        type: 'door',
+        label: 'Locked Smuggler’s Shipwreck Vault',
+        prompt: 'Unlock Shipwreck Vault (Requires Mariner’s Brass Sextant)',
+        x: -181,
+        y: smgY,
+        z: 419,
+        radius: 5.5,
+        locked: true,
+        requiredItemId: 'artefact_sextant',
+      },
+      vaultDoor,
+      true
+    );
+    this.addCampfire(-174, 418, 'campfire_smuggler', 'Smuggler’s Cove Signal Fire');
+
+    // =========================================================================
+    // 15. NEW v2.0 AREA: SUNKEN CALDERA OBSERVATORY (115, -315) — 3-Ring Celestial Astrolabe!
+    // =========================================================================
+    const obsY = this.field.getHeight(115, -315);
+    const obsRing = new THREE.Mesh(new THREE.CylinderGeometry(11.5, 13.0, 1.6, 16), ancientWallMat);
+    obsRing.position.set(115, obsY + 0.8, -315);
+    obsRing.receiveShadow = true;
+    this.rootGroup.add(obsRing);
+
+    const astroPillars = [
+      { id: 'puzzle_astrolabe_1', dx: -7.5, dz: -4, name: 'Outer Horizon Astrolabe Ring' },
+      { id: 'puzzle_astrolabe_2', dx: 0, dz: 7.5, name: 'Meridian Solar Astrolabe Ring' },
+      { id: 'puzzle_astrolabe_3', dx: 7.5, dz: -4, name: 'Polar Star Astrolabe Ring' },
+    ];
+    for (const ap of astroPillars) {
+      const px = 115 + ap.dx;
+      const pz = -315 + ap.dz;
+      const py = this.field.getHeight(px, pz);
+      const mesh = new THREE.Mesh(
+        new THREE.TorusGeometry(1.15, 0.22, 8, 18),
+        new THREE.MeshStandardMaterial({ color: 0xd8b15a, metalness: 0.65, roughness: 0.35, emissive: 0x3b2c0a, emissiveIntensity: 0.4 })
+      );
+      mesh.position.set(px, py + 2.4, pz);
+      mesh.castShadow = true;
+      this.rootGroup.add(mesh);
+      this.interactions.register(
+        {
+          id: ap.id,
+          type: 'puzzle_pillar',
+          label: ap.name,
+          prompt: `Calibrate ${ap.name}`,
+          x: px,
+          y: py,
+          z: pz,
+          radius: 4.8,
+          payload: { puzzleGroup: 'celestial_astrolabe' },
+        },
+        mesh,
+        true
+      );
+    }
+
+    // =========================================================================
+    // THREE MARITIME REEF SIGNAL BEACONS (Mission 29 — Boat Navigation Challenge!)
+    // =========================================================================
+    const reefBeacons = [
+      { id: 'beacon_reef_east', label: 'Eastern Atoll Reef Beacon', x: 146, z: 432 },
+      { id: 'beacon_reef_west', label: 'Western Shoals Reef Beacon', x: -168, z: 416 },
+      { id: 'beacon_reef_south', label: 'Southern Channel Floating Buoy Beacon', x: 0, z: 435 },
+    ];
+    for (const rb of reefBeacons) {
+      const rby = Math.max(WATER_LEVEL + 0.5, this.field.getHeight(rb.x, rb.z));
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.65, 3.6, 8), metalMat);
+      post.position.set(rb.x, rby + 1.4, rb.z);
+      this.rootGroup.add(post);
+      const brazier = new THREE.Mesh(
+        new THREE.SphereGeometry(0.65, 10, 8),
+        new THREE.MeshStandardMaterial({ color: 0xffa63d, emissive: 0xff6a1a, emissiveIntensity: 1.4 })
+      );
+      brazier.position.set(rb.x, rby + 3.5, rb.z);
+      this.rootGroup.add(brazier);
+      this.interactions.register(
+        {
+          id: rb.id,
+          type: 'survivor_beacon',
+          label: rb.label,
+          prompt: `Ignite ${rb.label} (Can trigger from Boat!)`,
+          x: rb.x,
+          y: rby,
+          z: rb.z,
+          radius: 9.5,
+        },
+        brazier,
+        true
+      );
+    }
   }
 
   private buildRopeBridge(centerX: number, z: number, span: number, woodMat: THREE.Material): void {
@@ -794,7 +1017,6 @@ export class FoliageAndPropsManager {
       bridgeModel.scene.scale.set(span / 8.5, 1.6, 2.2);
       this.rootGroup.add(bridgeModel.scene);
     }
-    // Always add solid walkable plank deck + rope handrails
     const deck = new THREE.Mesh(new THREE.BoxGeometry(span, 0.35, 3.6), woodMat);
     deck.position.set(centerX, deckY, z);
     deck.receiveShadow = true;
@@ -818,23 +1040,9 @@ export class FoliageAndPropsManager {
     yaw: number,
     assetKey: string
   ): void {
-    const cloned = this.assets.cloneModel(assetKey, false);
-    const boatObj = cloned ? cloned.scene : new THREE.Mesh(
-      new THREE.BoxGeometry(2.2, 0.8, 5.2),
-      new THREE.MeshStandardMaterial({ color: 0x6e472b })
-    );
-    boatObj.position.set(x, WATER_LEVEL + 0.25, z);
-    boatObj.rotation.y = yaw;
-    boatObj.scale.setScalar(assetKey === 'prop_rowboat' ? 1.8 : 1.9);
-    this.rootGroup.add(boatObj);
-
-    const anchor: BoatAnchor = {
-      id,
-      mesh: boatObj,
-      position: boatObj.position,
-      yaw,
-    };
-    this.boats.push(anchor);
+    const variant: 'rowboat' | 'canoe' = assetKey === 'prop_canoe' ? 'canoe' : 'rowboat';
+    const entity = this.boatSystem.spawnBoat(id, label, x, z, yaw, variant);
+    this.boats.push(entity);
 
     this.interactions.register(
       {
@@ -845,10 +1053,10 @@ export class FoliageAndPropsManager {
         x,
         y: WATER_LEVEL + 0.5,
         z,
-        radius: 6.0,
+        radius: 6.5,
         payload: { boatId: id },
       },
-      boatObj
+      entity.root
     );
   }
 
@@ -1125,10 +1333,19 @@ export class FoliageAndPropsManager {
       (this.towerBeaconBulb.material as THREE.MeshBasicMaterial).color.setHex(on ? 0xff3b3b : 0x5a1010);
     }
 
-    // Gentle bobbing for anchored boats
+    // Pulse Emerald Atoll Lighthouse lantern
+    if (this.lighthouseBeam) {
+      this.lighthouseBeam.intensity = 3.8 + Math.sin(windTime * 2.2) * 1.4;
+    }
+
+    // Keep interactable coordinates synced to live moving boats so players can always re-board wherever they docked!
     for (const b of this.boats) {
-      b.mesh.position.y = WATER_LEVEL + 0.25 + Math.sin(windTime * 1.9 + b.position.x) * 0.09;
-      b.mesh.rotation.z = Math.sin(windTime * 1.4 + b.position.z) * 0.04;
+      const entry = this.interactions.getById(b.id);
+      if (entry) {
+        entry.data.x = b.position.x;
+        entry.data.y = WATER_LEVEL + 0.5;
+        entry.data.z = b.position.z;
+      }
     }
   }
 }

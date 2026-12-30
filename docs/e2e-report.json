@@ -2,13 +2,12 @@
   "tests": {
     "asset_loading": "PASS",
     "wildlife_ecosystem_spawn": "PASS",
+    "expanded_30_missions": "PASS",
     "main_menu_render": "PASS",
+    "boat_seated_rowing": "PASS",
+    "boat_turn_brake_exit": "PASS",
     "character_movement": "PASS",
-    "terrain_chunk_streaming": "PASS",
-    "camera_controls": "PASS",
-    "wildlife_ai_simulation": "PASS",
-    "mission_progression": "PASS",
-    "inventory_crafting": "PASS",
+    "mission_progression_v2": "PASS",
     "world_map_ui": "PASS",
     "save_load_persistence": "PASS",
     "mobile_touch_controls": "PASS",
@@ -25,10 +24,10 @@
     "chunks": 28,
     "wildlifeTotal": 87,
     "wildlifeSpeciesCount": 19,
-    "colliders": 243,
-    "boats": 2,
+    "colliders": 244,
+    "boats": 3,
     "ladders": 1,
     "ziplines": 1,
-    "missions": 20
+    "missions": 30
   }
 }

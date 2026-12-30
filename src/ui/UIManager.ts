@@ -165,14 +165,14 @@ export class UIManager {
           <div class="brand-tag">CREATED BY SARDAR MOBEEN • MOBEEN DIGITAL SOLUTIONS</div>
           <h1 class="game-title font-display" style="margin-top:6px;">LOST WORLD</h1>
           <div class="game-subtitle font-display">THE FORBIDDEN ISLAND</div>
-          <p style="max-width:440px; margin-top:12px; font-size:13px; color:#c8d9d0; line-height:1.55;">
-            Explore 12 interconnected biomes, 19 living wildlife species, dynamic weather &amp; day-night cycles, survival crafting, ancient puzzles, boat navigation, and a 20-mission story campaign.
+          <p style="max-width:460px; margin-top:12px; font-size:13px; color:#c8d9d0; line-height:1.55;">
+            Explore 12 biomes &amp; 3 offshore reef/observatory zones, 19 living wildlife species, realistic seated oar boat rowing, dynamic weather &amp; day-night cycles, survival crafting, ancient puzzles, and a 30-mission story campaign.
           </p>
           <div class="menu-nav" id="lw-menu-nav"></div>
         </div>
         <div class="menu-footer">
-          <div>WASD Move • Mouse Look • Shift Sprint • Space Jump • C Crouch/Dive • E Interact • F Torch • M Map • I Backpack • J Missions</div>
-          <div class="brand-tag">v1.0 • OPEN WORLD 3D ADVENTURE</div>
+          <div>WASD Move/Row • Mouse Look • Shift Sprint/Power Stroke • Space Jump • C Crouch/Dive/Boat Brake • E Interact/Boat • F Torch • M Map • I Pack • J Missions</div>
+          <div class="brand-tag">v2.0 • OPEN WORLD 3D ADVENTURE</div>
         </div>
       </div>
 
@@ -183,7 +183,7 @@ export class UIManager {
         </div>
 
         <div class="hud-mission-box">
-          <div class="hud-mission-title font-display" id="hud-mission-title">Mission 1: The Lost Expedition</div>
+          <div class="hud-mission-title font-display" id="hud-mission-title">Mission 1/30: The Lost Expedition</div>
           <div id="hud-mission-objs"></div>
         </div>
 
@@ -208,6 +208,15 @@ export class UIManager {
         <div class="biome-banner" id="hud-biome-banner">
           <h2 class="font-display" id="hud-biome-name"></h2>
           <p id="hud-biome-sub"></p>
+        </div>
+
+        <div class="boat-hud hidden" id="hud-boat-bar">
+          <span style="color:var(--gold-bright); font-weight:800;" id="hud-boat-name">⛵ Expedition Rowboat</span>
+          <span>•</span>
+          <span id="hud-boat-speed">0.0 kt</span>
+          <span>•</span>
+          <span id="hud-boat-mode" class="pill-badge">SEATED</span>
+          <span style="font-size:11px; color:var(--text-muted);">W/S Row • A/D Turn • C Brake • E Exit</span>
         </div>
 
         <div class="interact-prompt hidden" id="hud-interact">
@@ -331,6 +340,22 @@ export class UIManager {
       this.interactPromptEl.classList.remove('hidden');
     });
 
+    this.bus.on('boat:telemetry', (tel) => {
+      const bar = this.root.querySelector('#hud-boat-bar');
+      if (!bar) return;
+      if (!tel || !tel.active || !this.isPlaying) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      const nameEl = this.root.querySelector('#hud-boat-name');
+      const spdEl = this.root.querySelector('#hud-boat-speed');
+      const modeEl = this.root.querySelector('#hud-boat-mode');
+      if (nameEl) nameEl.textContent = `⛵ ${tel.boatName}`;
+      if (spdEl) spdEl.textContent = `${tel.speedKnots.toFixed(1)} kt`;
+      if (modeEl) modeEl.textContent = tel.braking ? 'BRAKING' : tel.powerStroke ? 'POWER STROKE' : tel.state.toUpperCase();
+    });
+
     this.bus.on('toast:show', ({ title, message, tone }) => this.showToast(title, message, tone));
 
     this.bus.on('mission:completed', (info) => {
@@ -383,7 +408,7 @@ export class UIManager {
     nav.innerHTML = `
       ${latest ? `<button class="btn btn-primary" id="mm-continue"><span>Continue Expedition</span><span class="pill-badge">M${latest.currentMissionId}</span></button>` : ''}
       <button class="btn ${latest ? '' : 'btn-primary'}" id="mm-new"><span>New Expedition</span><span>→</span></button>
-      <button class="btn" id="mm-missions"><span>Mission Selection</span><span class="pill-badge">20 Missions</span></button>
+      <button class="btn" id="mm-missions"><span>Mission Selection</span><span class="pill-badge">${this.missions.missions.length} Missions</span></button>
       <button class="btn" id="mm-load"><span>Save / Load Slots</span><span>◈</span></button>
       <button class="btn" id="mm-settings"><span>Graphics, Audio &amp; Controls</span><span>⚙</span></button>
       <button class="btn" id="mm-intro"><span>Replay Cinematic Intro</span><span>▶</span></button>
@@ -552,7 +577,7 @@ export class UIManager {
   renderHudMission(): void {
     const m = this.missions.getCurrentMission();
     if (!m) return;
-    this.missionTitleEl.textContent = `Mission ${m.id}/20: ${m.title}`;
+    this.missionTitleEl.textContent = `Mission ${m.id}/${this.missions.missions.length}: ${m.title}`;
     this.missionObjListEl.innerHTML = m.objectives
       .map((o) => {
         const countStr = o.targetCount ? ` (${o.currentCount ?? 0}/${o.targetCount})` : '';
@@ -614,7 +639,7 @@ export class UIManager {
           <button class="btn" id="pm-save">Save / Load Progress <span>💾</span></button>
           <button class="btn" id="pm-map">Interactive World Map <span>🗺</span></button>
           <button class="btn" id="pm-inv">Backpack &amp; Crafting <span>🎒</span></button>
-          <button class="btn" id="pm-journal">Story Campaign (20 Missions) <span>📜</span></button>
+          <button class="btn" id="pm-journal">Story Campaign (${this.missions.missions.length} Missions) <span>📜</span></button>
           <button class="btn" id="pm-settings">Graphics, Audio &amp; Controls <span>⚙</span></button>
           <button class="btn" id="pm-weather">Cycle Weather (${env.weather}) <span>🌦</span></button>
           <button class="btn" id="pm-time">Advance Time +3h <span>☀</span></button>
@@ -703,7 +728,7 @@ export class UIManager {
         </div>
       `;
     } else if (this.activeModal === 'journal') {
-      title = `STORY CAMPAIGN JOURNAL (${this.missions.completedMissionIds.size}/20 COMPLETED)`;
+      title = `STORY CAMPAIGN JOURNAL (${this.missions.completedMissionIds.size}/${this.missions.missions.length} COMPLETED)`;
       bodyHtml = `
         <div class="grid-2">
           ${this.missions.missions
@@ -788,6 +813,7 @@ export class UIManager {
         <div class="setting-row"><span>Master Volume (${Math.round(a.masterVolume * 100)}%)</span><input type="range" min="0" max="1" step="0.05" value="${a.masterVolume}" id="set-master" /></div>
         <div class="setting-row"><span>Music Volume (${Math.round(a.musicVolume * 100)}%)</span><input type="range" min="0" max="1" step="0.05" value="${a.musicVolume}" id="set-music" /></div>
         <div class="setting-row"><span>Ambience &amp; Weather (${Math.round(a.ambientVolume * 100)}%)</span><input type="range" min="0" max="1" step="0.05" value="${a.ambientVolume}" id="set-ambient" /></div>
+        <div class="setting-row"><span>Effects, Rowing &amp; Footsteps (${Math.round(a.sfxVolume * 100)}%)</span><input type="range" min="0" max="1" step="0.05" value="${a.sfxVolume}" id="set-sfx" /></div>
         <div class="setting-row"><span>Wildlife Calls (${Math.round(a.wildlifeVolume * 100)}%)</span><input type="range" min="0" max="1" step="0.05" value="${a.wildlifeVolume}" id="set-wildlife" /></div>
         <div class="setting-row"><span>Mute All Audio</span><input type="checkbox" id="set-mute" ${a.muted ? 'checked' : ''} /></div>
         <h3 class="font-display" style="font-size:13px; color:var(--gold-bright); margin-top:8px;">Controls</h3>
@@ -814,7 +840,7 @@ export class UIManager {
                 <div class="card-item ${d ? 'done' : ''}">
                   <strong>${s.slotId === 'autosave' ? 'Autosave Slot' : s.slotId.replace('_', ' ').toUpperCase()}</strong>
                   <div style="font-size:12px; color:var(--text-muted);">
-                    ${d ? `Mission ${d.currentMissionId}/20 • ${d.discoveredBiomes.length}/12 Biomes • Saved ${new Date(d.savedAt).toLocaleString()}` : 'Empty Save Slot'}
+                    ${d ? `Mission ${d.currentMissionId}/${this.missions.missions.length} • ${d.discoveredBiomes.length}/12 Biomes • Saved ${new Date(d.savedAt).toLocaleString()}` : 'Empty Save Slot'}
                   </div>
                   <div style="display:flex; gap:8px; margin-top:6px;">
                     ${this.isPlaying && s.slotId !== 'autosave' ? `<button class="btn btn-sm btn-primary" data-save="${s.slotId}">Save Here</button>` : ''}
@@ -838,7 +864,7 @@ export class UIManager {
             ${
               info.nextMissionId
                 ? `Progress autosaved. Next mission unlocked: Mission ${info.nextMissionId} — ${this.missions.getCurrentMission()?.title ?? ''}.`
-                : 'CONGRATULATIONS! You completed all 20 story missions of LOST WORLD: THE FORBIDDEN ISLAND! Continue exploring freely across all 12 biomes.'
+                : `CONGRATULATIONS! You completed all ${this.missions.missions.length} story missions of LOST WORLD: THE FORBIDDEN ISLAND! Continue exploring freely across all regions and offshore reefs.`
             }
           </p>
           <button class="btn btn-primary" id="btn-mc-continue" style="margin:0 auto;">Continue Expedition →</button>
@@ -893,7 +919,7 @@ export class UIManager {
       btn.addEventListener('click', () => {
         const id = btn.getAttribute('data-craft')!;
         const res = this.survival.craft(id);
-        if (res.ok) this.missions.onCrafted();
+        if (res.ok) this.missions.onCrafted(res.recipe?.resultId);
         this.renderModal();
       });
     });
@@ -950,6 +976,7 @@ export class UIManager {
       const master = m.querySelector('#set-master') as HTMLInputElement | null;
       const music = m.querySelector('#set-music') as HTMLInputElement | null;
       const amb = m.querySelector('#set-ambient') as HTMLInputElement | null;
+      const sfx = m.querySelector('#set-sfx') as HTMLInputElement | null;
       const wild = m.querySelector('#set-wildlife') as HTMLInputElement | null;
       const mute = m.querySelector('#set-mute') as HTMLInputElement | null;
       const sens = m.querySelector('#set-sens') as HTMLInputElement | null;
@@ -960,6 +987,7 @@ export class UIManager {
       if (master) this.settings.audio.masterVolume = Number(master.value);
       if (music) this.settings.audio.musicVolume = Number(music.value);
       if (amb) this.settings.audio.ambientVolume = Number(amb.value);
+      if (sfx) this.settings.audio.sfxVolume = Number(sfx.value);
       if (wild) this.settings.audio.wildlifeVolume = Number(wild.value);
       if (mute) this.settings.audio.muted = mute.checked;
       if (sens) this.settings.controls.mouseSensitivity = Number(sens.value);
@@ -969,7 +997,7 @@ export class UIManager {
       this.bridge.applySettings(this.settings);
     };
 
-    ['#set-fog', '#set-master', '#set-music', '#set-ambient', '#set-wildlife', '#set-mute', '#set-sens', '#set-inverty', '#set-touch'].forEach(
+    ['#set-fog', '#set-master', '#set-music', '#set-ambient', '#set-sfx', '#set-wildlife', '#set-mute', '#set-sens', '#set-inverty', '#set-touch'].forEach(
       (sel) => m.querySelector(sel)?.addEventListener('change', syncSettings)
     );
 
@@ -1065,6 +1093,24 @@ export class UIManager {
       ctx.fillText(lbl, pt.x + 1, pt.y - 7);
       ctx.fillStyle = discovered.has(biome.id) ? '#fff' : '#b8cac2';
       ctx.fillText(lbl, pt.x, pt.y - 8);
+    }
+
+    // Act III Offshore Reef & Observatory Landmarks
+    const extraLandmarks = [
+      { label: '⛵ Atoll Lighthouse', x: 160, z: 445 },
+      { label: '⛵ Smuggler Cove', x: -185, z: 425 },
+      { label: '✦ Observatory', x: 115, z: -315 },
+    ];
+    for (const lm of extraLandmarks) {
+      const pt = worldToMap(lm.x, lm.z);
+      ctx.fillStyle = '#4cd8f0';
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.75)';
+      ctx.fillText(lm.label, pt.x + 1, pt.y - 7);
+      ctx.fillStyle = '#8ef0ff';
+      ctx.fillText(lm.label, pt.x, pt.y - 8);
     }
 
     // Active Mission Waypoint

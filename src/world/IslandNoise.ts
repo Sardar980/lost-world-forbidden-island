@@ -74,15 +74,17 @@ export class IslandTerrainField {
     const coastWarp = this.noiseB(x * 0.0032, z * 0.0032) * 58 + this.noiseDetail(x * 0.009, z * 0.009) * 18;
     const effectiveRadius = 430 + coastWarp;
 
-    // Offshore coastal islet in the south-west & south-east
+    // Offshore coastal islets in the south-east (Emerald Atoll) & south-west (Smuggler's Cove)
     const islet1Dist = Math.hypot(x - 160, z - 445);
     const islet2Dist = Math.hypot(x + 185, z - 425);
     let isletBoost = 0;
-    if (islet1Dist < 72) {
-      isletBoost = Math.max(isletBoost, Math.cos((islet1Dist / 72) * Math.PI * 0.5) * 15);
+    if (islet1Dist < 78) {
+      const t = Math.cos((islet1Dist / 78) * Math.PI * 0.5);
+      isletBoost = Math.max(isletBoost, t * t * 24.0);
     }
-    if (islet2Dist < 65) {
-      isletBoost = Math.max(isletBoost, Math.cos((islet2Dist / 65) * Math.PI * 0.5) * 13);
+    if (islet2Dist < 74) {
+      const t = Math.cos((islet2Dist / 74) * Math.PI * 0.5);
+      isletBoost = Math.max(isletBoost, t * t * 23.0);
     }
 
     // Base island radial mask (0 at ocean floor, 1 inland)

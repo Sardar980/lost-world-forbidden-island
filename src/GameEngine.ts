@@ -18,6 +18,7 @@ import { WildlifeManager } from './wildlife/WildlifeManager';
 import { MissionManager } from './campaign/MissionManager';
 import { AudioManager } from './audio/AudioManager';
 import { UIManager } from './ui/UIManager';
+import { BoatSystem } from './vehicles/BoatSystem';
 
 export class GameEngine {
   private canvas: HTMLCanvasElement;
@@ -38,6 +39,7 @@ export class GameEngine {
   public water!: WaterSystem;
   public env!: EnvironmentSystem;
   public interactions!: InteractionSystem;
+  public boatSystem!: BoatSystem;
   public worldProps!: FoliageAndPropsManager;
   public survival!: SurvivalSystem;
   public player!: PlayerController;
@@ -156,8 +158,9 @@ export class GameEngine {
     // Construct all 3D world modules using loaded assets
     this.env = new EnvironmentSystem(this.scene, this.assets, this.bus);
     this.terrain = new TerrainChunkManager(this.scene, this.field, this.assets);
-    this.water = new WaterSystem(this.scene);
-    this.worldProps = new FoliageAndPropsManager(this.scene, this.field, this.assets, this.interactions);
+    this.water = new WaterSystem(this.scene, this.field);
+    this.boatSystem = new BoatSystem(this.scene, this.field, this.assets, this.bus);
+    this.worldProps = new FoliageAndPropsManager(this.scene, this.field, this.assets, this.interactions, this.boatSystem);
     this.worldProps.buildWorld(this.settings.graphics.foliageDensity);
 
     this.player = new PlayerController(this.scene, this.assets, this.field, this.survival, this.bus);
@@ -464,21 +467,41 @@ export class GameEngine {
   }
 
   private handleInteractAction(): void {
-    // If currently rowing a boat, E disembarks cleanly!
-    if (this.player.activeBoat) {
-      this.player.boardOrExitBoat(this.player.activeBoat);
+    const target = this.interactions.getFocused();
+
+    // If seated in a boat: allow igniting nearby Reef Signal Beacons directly from the boat, otherwise smoothly disembark!
+    if (this.boatSystem.activeBoat) {
+      if (target && target.type === 'survivor_beacon') {
+        this.missions.onInteract(target.id);
+        this.bus.emit('audio:sfx', { kind: 'puzzle' });
+        this.bus.emit('toast:show', {
+          title: `${target.label} Ignited!`,
+          message: 'Signal flare blazing brightly across the reef channel.',
+          tone: 'gold',
+        });
+        return;
+      }
+      this.boatSystem.beginExiting((exitPos, exitYaw) => {
+        this.player.finishBoatExit(exitPos, exitYaw);
+        this.bus.emit('toast:show', {
+          title: 'Disembarked Boat',
+          message: 'Stepped ashore safely. Return to the hull anytime to row again.',
+          tone: 'info',
+        });
+      });
       return;
     }
 
-    const target = this.interactions.getFocused();
     if (!target) return;
 
     if (target.type === 'boat') {
       const boatId = target.payload?.boatId as string;
-      const boat = this.worldProps.boats.find((b) => b.id === boatId);
+      const boat = this.boatSystem.boats.find((b) => b.id === boatId);
       if (boat) {
-        this.player.boardOrExitBoat(boat);
-        this.missions.onInteract(target.id);
+        if (this.boatSystem.beginBoarding(boat, this.player.position)) {
+          this.player.setActiveBoat(boat);
+          this.missions.onInteract(target.id);
+        }
       }
       return;
     }
@@ -572,18 +595,26 @@ export class GameEngine {
       this.bus.emit('audio:sfx', { kind: 'puzzle' });
       if (solved) {
         this.solvedPuzzleIds.add(group);
-        this.unlockedDoorIds.add('door_temple_sanctum');
-        this.interactions.unlockDoor('door_temple_sanctum');
-        this.bus.emit('audio:sfx', { kind: 'door' });
-        this.bus.emit('toast:show', {
-          title: 'Ancient Puzzle Solved!',
-          message: 'All 3 Sun-Dial Pillars aligned! The Sealed Temple Sanctum Door has lowered.',
-          tone: 'gold',
-        });
+        if (group === 'sun_temple') {
+          this.unlockedDoorIds.add('door_temple_sanctum');
+          this.interactions.unlockDoor('door_temple_sanctum');
+          this.bus.emit('audio:sfx', { kind: 'door' });
+          this.bus.emit('toast:show', {
+            title: 'Ancient Puzzle Solved!',
+            message: 'All 3 Sun-Dial Pillars aligned! The Sealed Temple Sanctum Door has lowered.',
+            tone: 'gold',
+          });
+        } else {
+          this.bus.emit('toast:show', {
+            title: 'Celestial Astrolabe Calibrated!',
+            message: 'All 3 bronze Astrolabe Rings are locked onto the outer maritime beacons!',
+            tone: 'gold',
+          });
+        }
       } else {
         this.bus.emit('toast:show', {
-          title: 'Sun-Dial Pillar Aligned',
-          message: `${count}/3 ancient pillars aligned with the solstice axis.`,
+          title: group === 'celestial_astrolabe' ? 'Astrolabe Ring Calibrated' : 'Sun-Dial Pillar Aligned',
+          message: `${count}/3 ancient mechanisms aligned.`,
           tone: 'info',
         });
       }
@@ -593,7 +624,7 @@ export class GameEngine {
     if (target.type === 'door') {
       const canOpen =
         !target.locked ||
-        this.solvedPuzzleIds.has('sun_temple') ||
+        (target.id === 'door_temple_sanctum' && this.solvedPuzzleIds.has('sun_temple')) ||
         (target.requiredItemId ? this.survival.hasItem(target.requiredItemId) : false);
       if (canOpen) {
         this.unlockedDoorIds.add(target.id);
@@ -601,21 +632,20 @@ export class GameEngine {
         this.missions.onInteract(target.id);
         this.bus.emit('audio:sfx', { kind: 'door' });
         this.bus.emit('toast:show', {
-          title: 'Sanctum Unsealed',
-          message: 'The heavy carved stone gate rumbles open!',
+          title: 'Vault Unsealed',
+          message: 'The heavy sealed gate grinds open!',
           tone: 'gold',
         });
       } else {
         this.bus.emit('toast:show', {
-          title: 'Sealed Stone Gate',
-          message: 'Align all 3 Sun-Dial Pillars in the courtyard or bring the Emerald Seal from behind Thunder Falls.',
+          title: 'Locked Door',
+          message: target.prompt,
           tone: 'danger',
         });
       }
       return;
     }
 
-    // Clues, mechanisms, survivor beacons
     this.missions.onInteract(target.id);
     this.bus.emit('audio:sfx', { kind: 'puzzle' });
     this.bus.emit('toast:show', {
@@ -651,7 +681,25 @@ export class GameEngine {
     if (this.isGameplayActive && !this.isPaused) {
       this.playTimeSeconds += dt;
       const input = this.sampleInput();
-      this.player.update(dt, input, this.camCtrl.yaw, this.worldProps.colliders);
+
+      // Update BoatSystem hydrodynamics, oar kinematics, splashes & seated character lock
+      const boatPose = this.boatSystem.update(
+        dt,
+        {
+          throttle: input.moveY,
+          steer: input.moveX,
+          powerStroke: input.sprint,
+          brake: input.crouch,
+        },
+        this.env.windStrength,
+        this.worldProps.colliders
+      );
+
+      if (boatPose && boatPose.active) {
+        this.player.applyBoatSeatedPose(boatPose, dt);
+      } else {
+        this.player.update(dt, input, this.camCtrl.yaw, this.worldProps.colliders);
+      }
 
       // Update biome discovery
       const biome = this.field.getBiomeAt(this.player.position.x, this.player.position.z);
@@ -670,6 +718,11 @@ export class GameEngine {
 
       // Respawn gently at Landfall Camp if player health reaches 0
       if (this.survival.stats.health <= 0) {
+        if (this.boatSystem.activeBoat) {
+          this.boatSystem.activeBoat.state = 'idle';
+          this.boatSystem.activeBoat = null;
+          this.bus.emit('boat:telemetry', null);
+        }
         this.survival.restAtCampfire();
         this.player.teleport(0, 336, Math.PI);
         this.bus.emit('toast:show', {
@@ -679,53 +732,61 @@ export class GameEngine {
         });
       }
 
-      // Update streamed terrain chunks around player
       this.terrain.update(this.player.position.x, this.player.position.z);
-
-      // Update interactions & missions
       this.interactions.update(dt, this.player.position);
       this.missions.update(dt, this.player.position);
 
-      // Update living wildlife ecosystem
-      const speed = Math.hypot(this.player.velocity.x, this.player.velocity.z);
+      const speed = this.boatSystem.activeBoat
+        ? this.boatSystem.activeBoat.velocity.length()
+        : Math.hypot(this.player.velocity.x, this.player.velocity.z);
       this.wildlife.update(
         dt,
         this.player.position,
         speed,
         this.player.actionState === 'crouch',
-        this.player.activeBoat !== null
+        this.boatSystem.activeBoat !== null
       );
 
-      // Update environmental simulation, water, vegetation sway, spatial audio
       this.env.update(dt, this.player.position, biome);
       this.water.update(dt, this.env.windStrength, this.env.currentSunTint);
       this.worldProps.update(dt, this.env.windTime, this.env.windStrength, this.player.position);
-      this.audio.updateSoundscape(this.player.position, this.env.weather, this.wildlife.nearestPredatorDist, true);
+      this.audio.updateSoundscape(
+        this.player.position,
+        this.env.weather,
+        this.wildlife.nearestPredatorDist,
+        true,
+        this.env.timeOfDay,
+        this.env.windStrength
+      );
 
-      // Update camera & live HUD
       this.camCtrl.update(
         dt,
         this.player.position,
         this.player.actionState === 'sprint',
-        this.player.activeBoat !== null,
-        this.player.actionState === 'crouch'
+        this.boatSystem.activeBoat !== null,
+        this.player.actionState === 'crouch',
+        this.boatSystem.activeBoat?.yaw
       );
       this.ui.updateLiveHud(this.camCtrl.yaw);
 
-      // Periodic autosave every 45s
       this.autosaveTimer += dt;
       if (this.autosaveTimer >= 45) {
         this.autosaveTimer = 0;
         this.saveGame('autosave', true);
       }
     } else {
-      // Live background world render during Intro / Main Menu / Pause!
       const biome = BIOMES[this.currentBiomeId];
       this.env.update(dt * 0.45, this.camera.position, biome);
       this.water.update(dt, this.env.windStrength, this.env.currentSunTint);
+      this.boatSystem.update(
+        dt,
+        { throttle: 0, steer: 0, powerStroke: false, brake: false },
+        this.env.windStrength,
+        this.worldProps.colliders
+      );
       this.worldProps.update(dt, this.env.windTime, this.env.windStrength, this.camera.position);
       this.camCtrl.update(dt, this.player.position, false, false, false);
-      this.audio.updateSoundscape(this.player.position, this.env.weather, Infinity, false);
+      this.audio.updateSoundscape(this.player.position, this.env.weather, Infinity, false, this.env.timeOfDay, this.env.windStrength);
     }
 
     this.renderer.render(this.scene, this.camera);

@@ -15,6 +15,8 @@ export class EnvironmentSystem {
   private lightningLight: THREE.DirectionalLight;
 
   private stars: THREE.Points;
+  private sunDisc!: THREE.Mesh;
+  private moonDisc!: THREE.Mesh;
   private cloudGroup = new THREE.Group();
   private rainPoints: THREE.Points;
   private rainBaseCount = 2600;
@@ -104,6 +106,19 @@ export class EnvironmentSystem {
       new THREE.PointsMaterial({ color: 0xe6f0ff, size: 2.8, transparent: true, opacity: 0 })
     );
     this.scene.add(this.stars);
+
+    // 4b. Visible Sun & Moon Celestial Discs
+    this.sunDisc = new THREE.Mesh(
+      new THREE.SphereGeometry(24, 16, 12),
+      new THREE.MeshBasicMaterial({ color: 0xfff3cc, fog: false })
+    );
+    this.scene.add(this.sunDisc);
+
+    this.moonDisc = new THREE.Mesh(
+      new THREE.SphereGeometry(16, 14, 10),
+      new THREE.MeshBasicMaterial({ color: 0xdbe8ff, fog: false })
+    );
+    this.scene.add(this.moonDisc);
 
     // 5. Drifting Cloud Layer
     this.buildClouds();
@@ -271,6 +286,14 @@ export class EnvironmentSystem {
     this.hemiLight.intensity = (0.28 + dayFactor * 0.72) * (1 - overcast * 0.3);
     this.ambientLight.intensity = 0.22 + dayFactor * 0.22;
     this.scene.environmentIntensity = (0.18 + dayFactor * 0.52) * weatherDim;
+
+    // Update visible Sun & Moon celestial discs
+    this.sunDisc.position.copy(playerPos).addScaledVector(sunDir, 900);
+    this.sunDisc.visible = elevation > -0.06 && overcast < 0.75;
+    (this.sunDisc.material as THREE.MeshBasicMaterial).color.copy(sunColor);
+
+    this.moonDisc.position.copy(playerPos).addScaledVector(sunDir, -900);
+    this.moonDisc.visible = elevation < 0.08 && overcast < 0.75;
 
     // Stars visibility at night
     const starMat = this.stars.material as THREE.PointsMaterial;
